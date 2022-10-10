@@ -1,0 +1,25 @@
+.buttonContainer {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  background-color: #C71D1D;
+  border: none;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.iconContainer {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+}

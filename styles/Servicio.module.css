@@ -1,0 +1,29 @@
+.servicio {
+  display: flex;
+}
+
+.menu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.nota {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 25%;
+  height: 100vh;
+  position: fixed;
+  right: 0;
+  top: 98px;
+  padding: 30px 30px 30px 0;
+}
+
+@media (max-width: 1100px) {
+  .nota { 
+    width: 35%; 
+    padding: 15px 30px 15px 0;
+  }
+}
+
