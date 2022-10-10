@@ -54,6 +54,7 @@ export default () => {
           </tbody>
         </table>
       </div>
+      <textarea className={styles.textarea} placeholder="Observaciones"></textarea>
       <Button
         text='Realizar Pedido'
         icon={faCheckSquare}
