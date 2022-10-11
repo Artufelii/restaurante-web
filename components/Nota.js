@@ -1,23 +1,79 @@
+import {useEffect, useState} from "react";
 import {faCheckSquare, faCircleXmark} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import styles from '../styles/Nota.module.css'
 import Button from './Button'
 
-export default ({ nota }) => {
+export default ({ nota, setNota, eliminarPlatillo }) => {
+  const [orden, setOrden] = useState({
+    mesa: '',
+    personas: '',
+    obs: '',
+    nota
+  })
+
+  useEffect(() => {
+    setOrden({
+      ...orden,
+      nota
+    })
+  }, [nota]);
+  
+  
   const onClick = () => {
     console.log('clickeado')
   }
 
+  const onSubmit = (e) => {
+    e.preventDefault()
+    if (!localStorage.getItem('ordenes')) {
+      const nuevaOrden = JSON.stringify([orden])
+      localStorage.setItem('ordenes', nuevaOrden)
+      localStorage.setItem('mesas', nuevaOrden)
+      return
+    }
+    const ordenes = JSON.parse(localStorage.getItem('ordenes'))
+    ordenes.push(orden)
+    localStorage.setItem('ordenes', JSON.stringify(ordenes))
+    localStorage.setItem('mesas', JSON.stringify(ordenes))
+    setOrden({
+      mesa: '',
+      personas: '',
+      obs: '',
+      nota: []
+    })
+    setNota([])
+  }
+
+  const handleChange = ({target: { name, value }}) => {
+    setOrden({
+      ...orden,
+      [name]: value
+    })
+  }
+
   return(
-    <form className={styles.form}>
+    <form className={styles.form} onSubmit={onSubmit}>
       <h2>¡Nuevo Pedido!</h2>
       <div className={styles.inputContainer}>
         <label htmlFor="mesa">N° de Mesa</label>
-        <input id="mesa" name="mesa" type="text" />
+        <input
+          id="mesa"
+          name="mesa"
+          type="text"
+          value={orden.mesa}
+          onChange={handleChange}
+        />
       </div>
       <div className={styles.inputContainer}>
-        <label htmlFor="cantidad">N° de Personas</label>
-        <input id="cantidad" name="cantidad" type="text" />
+        <label htmlFor="personas">N° de Personas</label>
+        <input
+          id="personas"
+          name="personas"
+          type="text"
+          value={orden.personas}
+          onChange={handleChange}
+        />
       </div>
 
       <div className={styles.pedido}>
@@ -35,12 +91,12 @@ export default ({ nota }) => {
           </thead>
           <tbody>
             {nota.map(x => 
-              <tr>
+              <tr key={x.meal_name}>
                 <td>{x.cantidad}</td>
                 <td style={{ textAlign: 'left' }}>{x.meal_name}</td>
                 <td>${x.meal_price}.00</td>
                 <td>
-                  <div style={{ width: '15px', height: '15px', cursor: 'pointer', margin: 'auto' }}>
+                  <div style={{ width: '15px', height: '15px', cursor: 'pointer', margin: 'auto' }} onClick={() => eliminarPlatillo(x)}>
                     <FontAwesomeIcon icon={faCircleXmark} />
                   </div>
                 </td>
@@ -49,7 +105,13 @@ export default ({ nota }) => {
           </tbody>
         </table>
       </div>
-      <textarea className={styles.textarea} placeholder="Observaciones"></textarea>
+      <textarea
+        className={styles.textarea}
+        placeholder="Observaciones"
+        name="obs"
+        onChange={handleChange}
+        value={orden.obs}
+      />
       <Button
         text='Realizar Pedido'
         icon={faCheckSquare}

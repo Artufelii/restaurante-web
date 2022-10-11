@@ -44,6 +44,20 @@ export default function Home() {
     ])
   }
 
+  const eliminarPlatillo = (meal) => {
+    if (meal.cantidad === 1) {
+      return setNota(nota.filter(x => x.meal_name !== meal.meal_name))
+    }
+
+    const newNota = nota.map(x => x.meal_name === meal.meal_name
+      ? ({
+        ...x,
+        cantidad: x.cantidad - 1,
+      }) 
+      : x)
+    return setNota(newNota)
+  }
+
   return(
     <Layout>
       <div className={styles.servicio}>
@@ -87,7 +101,7 @@ export default function Home() {
           </TabContext>
         </Box>
         <div className={styles.nota}>
-          <Nota nota={nota} />
+          <Nota nota={nota} setNota={setNota} eliminarPlatillo={eliminarPlatillo}/>
         </div>
       </div>
     </Layout>
