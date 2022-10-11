@@ -3,7 +3,7 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import styles from '../styles/Nota.module.css'
 import Button from './Button'
 
-export default () => {
+export default ({ nota }) => {
   const onClick = () => {
     console.log('clickeado')
   }
@@ -23,34 +23,29 @@ export default () => {
       <div className={styles.pedido}>
         <table>
           <thead>
-            <tr>
-              <th>Cantidad</th>
-              <th>Platillo</th>
-              <th>Precio</th>
-              <th>Eliminar</th>
-            </tr>
+            {nota.length !== 0 
+              ? <tr>
+                  <th>Cantidad</th>
+                  <th>Platillo</th>
+                  <th>Precio</th>
+                  <th>Eliminar</th>
+                </tr>
+              : null
+            }
           </thead>
           <tbody>
-            <tr>
-              <td>1</td>
-              <td style={{ textAlign: 'left' }}>Nachos con Arrachera</td>
-              <td>$120.00</td>
-              <td>
-                <div style={{ width: '15px', height: '15px', cursor: 'pointer', margin: 'auto' }}>
-                  <FontAwesomeIcon icon={faCircleXmark} />
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td>1</td>
-              <td style={{ textAlign: 'left' }}>Nachos con Chorizo</td>
-              <td>$120.00</td>
-              <td>
-                <div style={{ width: '15px', height: '15px', cursor: 'pointer', margin: 'auto' }}>
-                  <FontAwesomeIcon icon={faCircleXmark} />
-                </div>
-              </td>
-            </tr>
+            {nota.map(x => 
+              <tr>
+                <td>{x.cantidad}</td>
+                <td style={{ textAlign: 'left' }}>{x.meal_name}</td>
+                <td>${x.meal_price}.00</td>
+                <td>
+                  <div style={{ width: '15px', height: '15px', cursor: 'pointer', margin: 'auto' }}>
+                    <FontAwesomeIcon icon={faCircleXmark} />
+                  </div>
+                </td>
+              </tr>)
+            }
           </tbody>
         </table>
       </div>

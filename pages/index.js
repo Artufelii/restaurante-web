@@ -11,9 +11,37 @@ import useWindowSize from '../hooks/useWindowSize';
 
 export default function Home() {
   const [value, setValue] = useState('1');
+  const [nota, setNota] = useState([]);
+  const [meals, setMeals] = useState([
+    { meal_name: 'Nachos con Arrachera', meal_price: 150, meal_image: '/nachos.jpg', meal_type: 'entradas'},
+    { meal_name: 'Nachos con Chorizo', meal_price: 130, meal_image: '/nachos.jpg', meal_type: 'entradas'},
+    { meal_name: 'Coca Cola', meal_price: 20, meal_image: '/nachos.jpg', meal_type: 'bebidas'},
+    { meal_name: 'Negra Modelo', meal_price: 20, meal_image: '/nachos.jpg', meal_type: 'bebidas'},
+    { meal_name: 'Pie de Queso con Zarzamora', meal_price: 70, meal_image: '/nachos.jpg', meal_type: 'postres'},
+    { meal_name: 'Pie de Limon', meal_price: 70, meal_image: '/nachos.jpg', meal_type: 'postres'},
+  ]);
+  
+  
   const size = useWindowSize()
   const handleChange = (e, newValue) => {
     setValue(newValue)
+  }
+
+  const agregarNota = (meal) => {
+    if (nota.find(x => x.meal_name === meal.meal_name)) {
+      const newNota = nota.map(x => x.meal_name === meal.meal_name
+        ? ({
+          ...x,
+          cantidad: x.cantidad + 1,
+        }) 
+        : x)
+      return setNota(newNota)
+    }
+    setNota([...nota.concat({
+        ...meal,
+        cantidad: 1,
+      })
+    ])
   }
 
   return(
@@ -27,65 +55,39 @@ export default function Home() {
                 indicatorColor="secondary"                
                 onChange={handleChange}
               >
-                <Tab label="Platillos" value="1" />
+                <Tab label="Entradas" value="1" />
                 <Tab label="Postres" value="2" />
                 <Tab label="Bebidas" value="3" />
               </TabList>
             </Box>
             <TabPanel value="1">
               <div className={styles.menu}>
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
+                {meals
+                  .filter(x => x.meal_type === 'entradas')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} />)
+                }
               </div>
             </TabPanel>
             <TabPanel value="2">
               <div className={styles.menu}>
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
+                {meals
+                  .filter(x => x.meal_type === 'postres')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} />)
+                }
               </div>
             </TabPanel>
             <TabPanel value="3">
               <div className={styles.menu}>
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
-                <Card url={image} title="Nachos con Arrechera" />
+                {meals
+                  .filter(x => x.meal_type === 'bebidas')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} />)
+                }
               </div>
             </TabPanel>
           </TabContext>
         </Box>
         <div className={styles.nota}>
-          <Nota />
+          <Nota nota={nota} />
         </div>
       </div>
     </Layout>
