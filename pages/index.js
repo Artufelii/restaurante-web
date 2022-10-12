@@ -8,6 +8,7 @@ import {Card, Layout, Nota} from '../components'
 import styles from '../styles/Servicio.module.css'
 import image from '../nachos.jpg'
 import useWindowSize from '../hooks/useWindowSize';
+import {mongoConnect} from '../config/db';
 
 export default function Home() {
   const [value, setValue] = useState('1');
@@ -108,3 +109,10 @@ export default function Home() {
   )
 }
 
+export const getServerSideProps = async () => {
+  try {
+    await mongoConnect()
+  } catch (e) {
+    console.log(e)
+  }
+}

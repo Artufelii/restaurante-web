@@ -1,15 +1,20 @@
 import {faMoneyCheckDollar, faPenSquare} from "@fortawesome/free-solid-svg-icons"
 import {useEffect, useState} from "react";
-import {Button, InfoCard, Layout} from "../components"
+import {Button, InfoCard, Layout, Modal, Nota} from "../components"
 import styles from '../styles/Mesas.module.css'
 
 const Mesas = () => {
   const [mesas, setMesas] = useState([]);
-
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     setMesas(JSON.parse(localStorage.getItem('mesas')))
-  });
+  }, []);
   
+  const handleClose = () => setOpen(false)
+  const editarOrden = (mesa) => {
+    console.log(mesa)
+    setOpen(true)
+  }
   
   return(
     <Layout>
@@ -34,11 +39,14 @@ const Mesas = () => {
               </tbody>
             </table>
             <div className={styles.buttonContainer}>
-              <div><Button text='Agregar' icon={faPenSquare} /></div>
+              <div><Button text='Agregar' icon={faPenSquare} onClick={editarOrden} parameters={mesa}/></div>
               <div><Button text='Cerrar Cuenta' icon={faMoneyCheckDollar} /></div>
             </div>
           </InfoCard>
         )}
+        <Modal state={open} handleClose={handleClose}>
+          Hola
+        </Modal>
       </div>
     </Layout>
   )

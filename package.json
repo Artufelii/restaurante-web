@@ -17,6 +17,7 @@
     "@mui/lab": "^5.0.0-alpha.102",
     "@mui/material": "^5.10.8",
     "@mui/styled-engine-sc": "^5.10.6",
+    "mongoose": "^6.6.5",
     "mysql2": "^2.3.3",
     "next": "12.3.1",
     "react": "18.2.0",
