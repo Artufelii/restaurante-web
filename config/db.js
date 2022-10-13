@@ -5,12 +5,9 @@ const MONGO_URI = process.env.MONGO_URI
 const mongoConnect = async () => {
   try {
     await mongoose.connect(MONGO_URI, {
-      useUnifiedTopolgy: true,
       bufferCommands: false,
-      bufferMaxEntries: 0,
-      useFindAndModify: false,
-      useCreateIndex: true
     })
+    console.log('Database online')
   } catch (e) {
     console.log(e)
     process.exit(1)

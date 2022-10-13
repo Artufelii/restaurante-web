@@ -6,23 +6,13 @@ import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import {Card, Layout, Nota} from '../components'
 import styles from '../styles/Servicio.module.css'
-import image from '../nachos.jpg'
 import useWindowSize from '../hooks/useWindowSize';
 import {mongoConnect} from '../config/db';
+import Meals from '../models/Meals';
 
-export default function Home() {
+export default function Home({ meals }) {
   const [value, setValue] = useState('1');
   const [nota, setNota] = useState([]);
-  const [meals, setMeals] = useState([
-    { meal_name: 'Nachos con Arrachera', meal_price: 150, meal_image: '/nachos.jpg', meal_type: 'entradas'},
-    { meal_name: 'Nachos con Chorizo', meal_price: 130, meal_image: '/nachos.jpg', meal_type: 'entradas'},
-    { meal_name: 'Coca Cola', meal_price: 20, meal_image: '/nachos.jpg', meal_type: 'bebidas'},
-    { meal_name: 'Negra Modelo', meal_price: 20, meal_image: '/nachos.jpg', meal_type: 'bebidas'},
-    { meal_name: 'Pie de Queso con Zarzamora', meal_price: 70, meal_image: '/nachos.jpg', meal_type: 'postres'},
-    { meal_name: 'Pie de Limon', meal_price: 70, meal_image: '/nachos.jpg', meal_type: 'postres'},
-  ]);
-  
-  
   const size = useWindowSize()
   const handleChange = (e, newValue) => {
     setValue(newValue)
@@ -112,6 +102,14 @@ export default function Home() {
 export const getServerSideProps = async () => {
   try {
     await mongoConnect()
+    const res = await Meals.find()
+    const meals = res.map(doc => {
+      const meal = doc.toObject()
+      meal._id = `${meal._id}`
+      return meal
+    })
+
+    return { props: { meals } }
   } catch (e) {
     console.log(e)
   }

@@ -9,23 +9,28 @@ export default ({ nota, setNota, eliminarPlatillo }) => {
     mesa: '',
     personas: '',
     obs: '',
-    nota
+    pedido: nota
   })
 
   useEffect(() => {
     setOrden({
       ...orden,
-      nota
+      pedido: nota
     })
   }, [nota]);
   
-  
-  const onClick = () => {
-    console.log('clickeado')
-  }
-
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
+    const response = await fetch('http://localhost:3000/api/orders', {
+      method: 'POST',
+      body: JSON.stringify(orden),
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
+
+    console.log(response)
+    
     if (!localStorage.getItem('ordenes')) {
       const nuevaOrden = JSON.stringify([orden])
       localStorage.setItem('ordenes', nuevaOrden)
@@ -115,7 +120,7 @@ export default ({ nota, setNota, eliminarPlatillo }) => {
       <Button
         text='Realizar Pedido'
         icon={faCheckSquare}
-        onClick={onClick}
+        onClick={() => {}}
       />
     </form>
   ) 
