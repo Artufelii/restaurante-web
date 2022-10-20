@@ -1,8 +1,0 @@
-[
-  { "meal_name": "Nachos con Arrachera", "meal_price": 150, "meal_desc": "Nachos con Carne arrachera", "meal_type": "entradas"},
-  { "meal_name": "Nachos con Chorizo", "meal_price": 130, "meal_desc": "Nachos con chorizo", "meal_type": "entradas"},
-  { "meal_name": "Coca Cola", "meal_price": 20, "meal_desc": "Coca cola de 600ml", "meal_type": "bebidas"},
-  { "meal_name": "Negra Modelo", "meal_price": 20, "meal_desc": "Cerveza de 355ml", "meal_type": "bebidas"},
-  { "meal_name": "Pie de Queso con Zarzamora", "meal_price": 70, "meal_desc": "Pie de queso cubierto con mermelada de zarzamora", "meal_type": "postres"},
-  { "meal_name": "Pie de Limon", "meal_price": 70, "meal_desc": "Pie de Limon cubierto por lechera", "meal_type": "postres"}
-]

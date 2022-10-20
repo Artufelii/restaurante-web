@@ -1,10 +1,12 @@
-import {useEffect, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import {faCheckSquare, faCircleXmark} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import styles from '../styles/Nota.module.css'
 import Button from './Button'
+import {SocketContext} from "../context/SocketContext";
 
 export default ({ nota, setNota, eliminarPlatillo }) => {
+  const { socket } = useContext(SocketContext)
   const [orden, setOrden] = useState({
     mesa: '',
     personas: '',
@@ -21,32 +23,21 @@ export default ({ nota, setNota, eliminarPlatillo }) => {
   
   const onSubmit = async (e) => {
     e.preventDefault()
-    const response = await fetch('http://localhost:3000/api/orders', {
+    await fetch('http://localhost:3000/api/orders', {
       method: 'POST',
       body: JSON.stringify(orden),
       headers: {
         'Content-Type': 'application/json'
       }
     })
-
-    console.log(response)
-    
-    if (!localStorage.getItem('ordenes')) {
-      const nuevaOrden = JSON.stringify([orden])
-      localStorage.setItem('ordenes', nuevaOrden)
-      localStorage.setItem('mesas', nuevaOrden)
-      return
-    }
-    const ordenes = JSON.parse(localStorage.getItem('ordenes'))
-    ordenes.push(orden)
-    localStorage.setItem('ordenes', JSON.stringify(ordenes))
-    localStorage.setItem('mesas', JSON.stringify(ordenes))
+    socket.emit('create-order')
     setOrden({
       mesa: '',
       personas: '',
       obs: '',
-      nota: []
+      pedido: []
     })
+
     setNota([])
   }
 

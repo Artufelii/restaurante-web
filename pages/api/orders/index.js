@@ -2,6 +2,7 @@ import { mongoConnect } from "../../../config/db";
 import Orders from "../../../models/Orders";
 
 export default async function handler(req, res) {
+  const { _id, mesa, personas, obs, pedido } = req.body
   await mongoConnect()
   switch (req.method) {
     case 'GET':
@@ -9,20 +10,39 @@ export default async function handler(req, res) {
 
       res
         .status(200)
-        .send({orders})
+        .send(orders)
+    break;
 
     case 'POST':
-      const { mesa, personas, obs, pedido } = req.body
 
-      const newOrder = await Orders.create({
+      await Orders.create({
         mesa,
         personas,
         obs,
-        pedido
+        pedido,
+        completed: false
       })
       
       res
         .status(201)
-        .send({newOrder})
+        .send({msg: 'Orden creada con exito'})
+    break;
+
+    case 'PUT':
+      await Orders.findByIdAndUpdate(_id, {
+        mesa,
+        personas,
+        obs,
+        pedido,
+        completed: true 
+      })
+
+      res
+        .status(201)
+    break;
+
+    case 'DELETE':
+      await Orders.findByIdAndDelete(_id)
   }
 }
+

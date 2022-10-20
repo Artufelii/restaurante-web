@@ -1,11 +1,14 @@
 import mongoose from 'mongoose'
-const Schema = mongoose.Schema
+const { Schema } = mongoose
 
-const Orders = mongoose.model('Order', new Schema({
+const orderSchema = new Schema({
   mesa: String,
   personas: String,
   obs: String, 
-  pedido: Array
-}))
+  pedido: Array,
+  completed: Boolean,
+})
+
+const Orders = mongoose.models.Order || mongoose.model('Order', orderSchema)
 
 export default Orders

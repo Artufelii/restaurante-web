@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
@@ -14,6 +14,7 @@ export default function Home({ meals }) {
   const [value, setValue] = useState('1');
   const [nota, setNota] = useState([]);
   const size = useWindowSize()
+
   const handleChange = (e, newValue) => {
     setValue(newValue)
   }
@@ -49,6 +50,8 @@ export default function Home({ meals }) {
     return setNota(newNota)
   }
 
+  
+
   return(
     <Layout>
       <div className={styles.servicio}>
@@ -69,7 +72,7 @@ export default function Home({ meals }) {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'entradas')
-                  .map(x => <Card meal={x} agregarNota={agregarNota} />)
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x.meal_name} />)
                 }
               </div>
             </TabPanel>
@@ -77,7 +80,7 @@ export default function Home({ meals }) {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'postres')
-                  .map(x => <Card meal={x} agregarNota={agregarNota} />)
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x.meal_name} />)
                 }
               </div>
             </TabPanel>
@@ -85,14 +88,18 @@ export default function Home({ meals }) {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'bebidas')
-                  .map(x => <Card meal={x} agregarNota={agregarNota} />)
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x.meal_name} />)
                 }
               </div>
             </TabPanel>
           </TabContext>
         </Box>
         <div className={styles.nota}>
-          <Nota nota={nota} setNota={setNota} eliminarPlatillo={eliminarPlatillo}/>
+          <Nota
+            nota={nota}
+            setNota={setNota}
+            eliminarPlatillo={eliminarPlatillo}
+          />
         </div>
       </div>
     </Layout>
