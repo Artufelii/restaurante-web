@@ -6,7 +6,12 @@ const paymentSchema = new Schema({
   pedido: Array,
   status: String,
   date: Date,
-  amount: Number
+  amount: Number,
+  method: String,
+  details: {
+    cash: Number,
+    card: Number
+  },
 }) 
 
 const Payments = mongoose.models.Payment || mongoose.model('Payment', paymentSchema)

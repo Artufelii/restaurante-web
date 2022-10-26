@@ -1,10 +1,11 @@
 import {useContext, useEffect, useRef, useState} from "react"
-import {faMoneyBill, faMoneyBills} from "@fortawesome/free-solid-svg-icons"
+import {faCreditCard, faMoneyBill, faMoneyBills, faMoneyBillWave} from "@fortawesome/free-solid-svg-icons"
 import {Button, InfoCard, Layout, Modal} from "../components"
 import styles from '../styles/Tiket.module.css'
 import {SocketContext} from "../context/SocketContext"
 import {useReactToPrint} from "react-to-print"
 import Tiket from "../components/Tiket"
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome"
 
 const Caja = () => {
   const { socket } = useContext(SocketContext)
@@ -61,12 +62,29 @@ const Caja = () => {
     setCambio(cambio)
   }
 
+  const handleChange = ({ target: { name, value } }) => {
+    if (name === 'cash' || name === 'card') {
+      setTicket({
+        ...ticket,
+        details: {
+          [name]: parseInt(value) 
+        }
+      })
+      console.log(ticket)
+      return
+    }
+    setTicket({
+      ...ticket,
+      [name]: value,
+    })
+  }
+
   const onSubmit = (e) => {
     e.preventDefault()
     const update = {
       ...ticket,
       amount: total,
-      status: 'paid'
+      status: 'paid',
     }
     socket.emit('update-payment', update)
     setTicket({})
@@ -124,6 +142,33 @@ const Caja = () => {
             <form style={{color: '#000'}} onSubmit={onSubmit}>
               <h2>TOTAL: $ {total.toFixed(2)}</h2>
               <p>Cambio: $ {isNaN(cambio) ? 0 : cambio.toFixed(2)}</p>
+              <div onChange={handleChange} style={{ display: 'flex', justifyContent: 'space-evenly', margin: '10px 0'}}>
+                <div>
+                  <input type="radio" id="card" name="method" value="card" />
+                  <label htmlFor="card">
+                    <FontAwesomeIcon icon={faCreditCard} />
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" id="cash" name="method" value="cash" />
+                  <label htmlFor="cash">
+                    <FontAwesomeIcon icon={faMoneyBillWave} />
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" id="mix" name="method" value="mix" />
+                  <label htmlFor="mix">
+                    <FontAwesomeIcon icon={faCreditCard} />
+                    <FontAwesomeIcon icon={faMoneyBillWave} />
+                  </label>
+                </div>
+              </div>
+              {ticket.method === 'mix' ? 
+                <div>
+                  <input type="text" name="card" onChange={handleChange} placeholder="monto en efectivo"/>
+                  <input type="text" name="cash" onChange={handleChange} placeholder="monto con tarjeta"/>
+                </div>
+              : null}
               <input type="text" onChange={onChange}/>
               <button>Pagar</button>
               <div hidden>
