@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
@@ -7,12 +7,13 @@ import TabPanel from '@mui/lab/TabPanel';
 import {Card, Layout, Nota} from '../components'
 import styles from '../styles/Servicio.module.css'
 import useWindowSize from '../hooks/useWindowSize';
-import {mongoConnect} from '../config/db';
-import Meals from '../models/Meals';
+import {SocketContext} from '../context/SocketContext';
 
-export default function Home({ meals }) {
+export default function Home() {
+  const { socket } = useContext(SocketContext)
   const [value, setValue] = useState('1');
   const [nota, setNota] = useState([]);
+  const [meals, setMeals] = useState([]);
   const size = useWindowSize()
 
   const handleChange = (e, newValue) => {
@@ -50,8 +51,12 @@ export default function Home({ meals }) {
     return setNota(newNota)
   }
 
+  useEffect(() => {
+    socket.on('loading-meals', menu => {
+      setMeals(menu)
+    })
+  }, []);
   
-
   return(
     <Layout>
       <div className={styles.servicio}>
@@ -60,35 +65,100 @@ export default function Home({ meals }) {
             <Box sx={{ borderBottom: 1, borderColor: '#C71D1D' }}>
               <TabList 
                 textColor="inherit"
+                variant="scrollable"
+                scrollButtons="auto"
                 indicatorColor="secondary"                
                 onChange={handleChange}
               >
                 <Tab label="Entradas" value="1" />
-                <Tab label="Postres" value="2" />
-                <Tab label="Bebidas" value="3" />
+                <Tab label="Pastas" value="2" />
+                <Tab label="Ensaladas" value="3" />
+                <Tab label="Tacos y Gringas" value="4" />
+                <Tab label="Hamburguesas y Hot Dogs" value="5" />
+                <Tab label="Bagettes" value="6" />
+                <Tab label="Snacks" value="7" />
+                <Tab label="Platillos" value="8" />
+                <Tab label="Cortes" value="9" />
+                <Tab label="Bebidas" value="10" />
               </TabList>
             </Box>
             <TabPanel value="1">
               <div className={styles.menu}>
                 {meals
-                  .filter(x => x.meal_type === 'entradas')
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x.meal_name} />)
+                  .filter(x => x.meal_type === 'entrada')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
             </TabPanel>
             <TabPanel value="2">
               <div className={styles.menu}>
                 {meals
-                  .filter(x => x.meal_type === 'postres')
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x.meal_name} />)
+                  .filter(x => x.meal_type === 'pastas')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
             </TabPanel>
             <TabPanel value="3">
               <div className={styles.menu}>
                 {meals
+                  .filter(x => x.meal_type === 'ensaladas')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                }
+              </div>
+            </TabPanel>
+            <TabPanel value="4">
+              <div className={styles.menu}>
+                {meals
+                  .filter(x => x.meal_type === 'tacos y gringas')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                }
+              </div>
+            </TabPanel>
+            <TabPanel value="5">
+              <div className={styles.menu}>
+                {meals
+                  .filter(x => x.meal_type === 'hamburgesas hot dogs')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                }
+              </div>
+            </TabPanel>
+            <TabPanel value="6">
+              <div className={styles.menu}>
+                {meals
+                  .filter(x => x.meal_type === 'baguetts')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                }
+              </div>
+            </TabPanel>
+            <TabPanel value="7">
+              <div className={styles.menu}>
+                {meals
+                  .filter(x => x.meal_type === 'snacks')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                }
+              </div>
+            </TabPanel>
+            <TabPanel value="8">
+              <div className={styles.menu}>
+                {meals
+                  .filter(x => x.meal_type === 'platillos')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                }
+              </div>
+            </TabPanel>
+            <TabPanel value="9">
+              <div className={styles.menu}>
+                {meals
+                  .filter(x => x.meal_type === 'cortes')
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                }
+              </div>
+            </TabPanel>
+            <TabPanel value="10">
+              <div className={styles.menu}>
+                {meals
                   .filter(x => x.meal_type === 'bebidas')
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x.meal_name} />)
+                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
             </TabPanel>
@@ -104,20 +174,4 @@ export default function Home({ meals }) {
       </div>
     </Layout>
   )
-}
-
-export const getServerSideProps = async () => {
-  try {
-    await mongoConnect()
-    const res = await Meals.find()
-    const meals = res.map(doc => {
-      const meal = doc.toObject()
-      meal._id = `${meal._id}`
-      return meal
-    })
-
-    return { props: { meals } }
-  } catch (e) {
-    console.log(e)
-  }
 }

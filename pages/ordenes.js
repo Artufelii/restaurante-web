@@ -6,32 +6,33 @@ import styles from '../styles/Ordenes.module.css'
 
 const Ordenes = () => {
   const { socket } = useContext(SocketContext)
-
   const [ordenes, setOrdenes] = useState([]);
-  useEffect(() => {
-    fetch('http://localhost:3000/api/orders')
-      .then(res => res.json())
-      .then(ordenes => {
-        setOrdenes(ordenes.filter(orden => orden.completed === false))
-      })
 
-    socket.on('order-created', ({ ordenes }) => {
-      if (ordenes) {
-        setOrdenes(ordenes.filter(orden => orden.completed === false))
-      }
+  useEffect(() => {
+    socket.emit('fetch-orders')
+  }, [])
+
+  useEffect(() => {
+      socket.on('loading-orders', orders => {
+        setOrdenes(orders.filter(order => order.completed === false))
+      })
+  }, [socket])
+
+  useEffect(() => {
+    socket.on('order-created', (savedOrder) => {
+      console.log(savedOrder)
+      socket.emit('fetch-orders')
     })
-  }, [ socket ])
+  }, [socket])
+
+  useEffect(() => {
+    socket.on('order-updated', (updatedOrder) => {
+      socket.emit('fetch-orders')
+    })
+  }, [socket])
 
   const onClick = (meal) => {
-    const filter = ordenes.filter(orden => orden.mesa !== meal.mesa)
-    setOrdenes(filter)
-    fetch('http://localhost:3000/api/orders', {
-      method: 'PUT',
-      body: JSON.stringify(meal),
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    })
+    socket.emit('update-order', meal)
   }
 
   return(

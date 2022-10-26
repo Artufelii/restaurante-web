@@ -1,19 +1,36 @@
 import {faMoneyCheckDollar, faPenSquare} from "@fortawesome/free-solid-svg-icons"
-import {useEffect, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import {Button, InfoCard, Layout, Modal, Nota} from "../components"
+import {SocketContext} from "../context/SocketContext";
 import styles from '../styles/Mesas.module.css'
 
 const Mesas = () => {
+  const { socket } = useContext(SocketContext)
   const [mesas, setMesas] = useState([]);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    fetch('http://localhost:3000/api/orders')
-      .then(res => res.json())
-      .then(ordenes => {
-        setMesas(ordenes)
+    socket.emit('fetch-orders')
+  }, [])
+
+  useEffect(() => {
+      socket.on('loading-orders', orders => {
+        setMesas(orders)
       })
-  }, []);
+  }, [socket])
+
+  useEffect(() => {
+    socket.on('order-created', (savedOrder) => {
+      console.log(savedOrder)
+      socket.emit('fetch-orders')
+    })
+  }, [socket])
+
+  useEffect(() => {
+    socket.on('order-deleted', (deletedOrder) => {
+      socket.emit('fetch-orders')
+    })
+  }, [socket])
   
   const handleClose = () => setOpen(false)
   const editarOrden = (mesa) => {
@@ -21,13 +38,8 @@ const Mesas = () => {
   }
   
   const cerrarOrden = (mesa) => {
-    fetch('http://localhost:3000/api/orders', {
-      method: 'DELETE',
-      body: JSON.stringify(mesa),
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    })
+    socket.emit('delete-order', mesa)
+    socket.emit('create-payment', mesa)
   }
 
   return(

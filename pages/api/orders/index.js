@@ -39,10 +39,14 @@ export default async function handler(req, res) {
 
       res
         .status(201)
+        .send({msg: 'Orden actualizada con exito'})
     break;
 
     case 'DELETE':
       await Orders.findByIdAndDelete(_id)
+      res
+        .status(201)
+        .send({msg: 'Orden actualizada con exito'})
   }
 }
 

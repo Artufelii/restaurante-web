@@ -23,14 +23,14 @@ export default ({ nota, setNota, eliminarPlatillo }) => {
   
   const onSubmit = async (e) => {
     e.preventDefault()
-    await fetch('http://localhost:3000/api/orders', {
-      method: 'POST',
-      body: JSON.stringify(orden),
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    })
-    socket.emit('create-order')
+    //await fetch('http://localhost:3000/api/orders', {
+      //method: 'POST',
+      //body: JSON.stringify(orden),
+      //headers: {
+        //'Content-Type': 'application/json'
+      //}
+    //})
+    socket.emit('create-order', orden)
     setOrden({
       mesa: '',
       personas: '',

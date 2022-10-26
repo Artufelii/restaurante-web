@@ -1,0 +1,134 @@
+﻿meal_name,meal_price,meal_desc,meal_type
+carnitas (2 personas),125,150grs Carne Ribeyr montadas en Guacamole y guarnicion de totopos,entrada
+,89,orden de guacamoles (2personas) 150gr,entrada
+,85,queso fundido 150gr,entrada
+,115,queso fundido con chistorra 150gr,entrada
+,78,tostada de medallon de atun 150grs,entrada
+zopa azteca,65,,entrada
+alfredo,96,"150grs fetuccine, jamon, hiervas y licor (camaron 35g mas)",pastas
+boloñesa,115,"150 g fetuchine, aceite de olivo, 150 g carne salsa boloñesa",pastas
+briega,95,"150g fussilli zanaoria, pepino, perejil, queso parmesano, panela, huevo, aceitunas",pastas
+caribeña,89,"mix de lechuga, fresa, zanahoria, piña, duraznos, bluberry",ensaladas
+mexicana,95,"mix lechuga, fritura de maiz, elote, jitomate cherry, palomitas de pollo apio, queso panela",ensaladas
+silvestre,135,"mix lechuga, champiñones, pimienta, aceituna, 150g peguga de pollo ala plancha",ensaladas
+pastor,85,,tacos y gringas
+chistorra,100,,tacos y gringas
+chorizo argentino,100,,tacos y gringas
+arrachera,115,,tacos y gringas
+sirloin,115,,tacos y gringas
+ribeye,115,,tacos y gringas
+new york,115,,tacos y gringas
+bisteck,100,,tacos y gringas
+tortilla de arina ,10,,tacos y gringas
+queso extra,5,,tacos y gringas
+hamburgesa tradidional,80,100g carne,hamburgesas hot dogs
+hamburgesa hawaiana,90,100g carne ,hamburgesas hot dogs
+hamburgesa 3 quesos,100,100g carne oaxaca panela,hamburgesas hot dogs
+arrachera,135,150g carne acompañadas de papas ala francesa,hamburgesas hot dogs
+ribeye,135,150g carne acompañadas de papas ala francesa,hamburgesas hot dogs
+camarones,140,150g carne acompañadas de papas ala francesa,hamburgesas hot dogs
+club sandwich,125,"100g pechuga de pollo jamon tocino jitomate, lechuga, cebolla 100g papas ala francesa",hamburgesas hot dogs
+emparedado bacon,135,"jamon tocino mix quesos gratinados, acompañado ensalada verde",hamburgesas hot dogs
+hot dog clasico,65,"salchicha, queso, tocino",hamburgesas hot dogs
+hot dog especial,75,tocino jamon salchicha queso piña,hamburgesas hot dogs
+arrachera,130,150g carne lechuga cebolla jitomate papas fritas,baguetts
+empapelado,120,"150g milanesa lechuga cebolla, jitomate, papas finas hirvas, papas fritas 100g",baguetts
+papas ala francesa ,65,300 gramos,snacks
+papas ala francesa gratinadas,70,300 gramos,snacks
+papas en gajo,90,300 gramos,snacks
+alitas ch,95,5 pz alitas y 100g de papas ala francesa,snacks
+alitas G,175,"10 pz, 100 gramos papas ala francesa",snacks
+boneles,90,5 pz y 100g de papas ala francesa,snacks
+boneles G,175,"10 pz, 100 gramos papas ala francesa",snacks
+costillas,130,500g ,snacks
+Costillas G,240,1k,snacks
+alambre,85,150g bistec o pollo 3 tortillas de arina y guacamole,platillos
+milanesa hawaiana,130,150g pollo gratinado con jamon pila mix de queso 100 g de papas ala francesa,platillos
+milanesa parmetin,130,"150g pollo jamon quesio parmesano, salsa, ensalada dulce",platillos
+tacos gobernador 3pz,130,"150g camarones, piminto mix queso, sobre guacamole",platillos
+queso carne,85,,platillos
+ribeye,255,"250 g acompañado pure de papas, verduras ala mantequilla",cortes
+new york,255,250 g acompañado con espinacas a la crema y nopales,cortes
+arrachera,255,"250 g acompañado cebollas cambray, chile cuaresmeño, papas",cortes
+parrilla,750,"200g pechuga, 200g bistec, 200 g arrachera, 100 g chistorra, 100 g chorizo argentino nopales y cebollas cambray, chiles curesmeños",cortes
+parrilla especial 5 personas,1050,"200g pechuga, 200g bistec, 200 g arrachera, 100 g chistorra, 100 g chorizo argentino, 300g costillas, 200g srilone nopales y cebollas cambray, chiles curesmeños",cortes
+refresco,35,,bebidas
+naranjada,35,,bebidas
+piñada,35,,bebidas
+limonada,35,,bebidas
+agua del dia,25,,bebidas
+jarra,120,,bebidas
+capuchino,48,,bebidas
+expreso,30,,bebidas
+americano,30,,bebidas
+te,20,,bebidas
+chocolate abuelita,40,,bebidas
+helado,35,,bebidas
+latte,48,,bebidas
+oreo,55,,bebidas
+fresa,55,,bebidas
+cajeta,55,,bebidas
+café,55,,bebidas
+chocolate,55,,bebidas
+lechera,55,,bebidas
+ferrero,80,,bebidas
+fresas con crema,70,,bebidas
+nutella,65,,bebidas
+frutos rojos,70,,bebidas
+baileys,75,,bebidas
+fresas,60,,bebidas
+vainilla,60,,bebidas
+chocolate,60,,bebidas
+fresas con crema,65,,bebidas
+oreo,65,,bebidas
+toping extra,10,,bebidas
+lager,35,,bebidas
+ambar,35,,bebidas
+bohemia pilsner,40,,bebidas
+bohemia vienna,40,,bebidas
+tecate original,35,,bebidas
+indio,35,,bebidas
+lager michelada,55,,bebidas
+ambar miichelada,55,,bebidas
+bohemia pilsner michelada,55,,bebidas
+bohemia vienna michelada,55,,bebidas
+tecate original michelada,55,,bebidas
+indio michelada,55,,bebidas
+lager cubana,100,,bebidas
+ambar cubana,100,,bebidas
+bohemia pilsner cubana,120,,bebidas
+bohemia vienna cubana,120,,bebidas
+tecate original cubana,100,,bebidas
+indio cubana,100,,bebidas
+margarita,70,,bebidas
+piña colada,70,,bebidas
+mojito,60,,bebidas
+cuba,60,,bebidas
+azuñlito,70,,bebidas
+paloma,70,,bebidas
+gin tonic,70,,bebidas
+bloody mary,90,,bebidas
+carajillo,110,,bebidas
+medias de seda,70,,bebidas
+capitan morgan,70,,bebidas
+bacardi,60,,bebidas
+absolut (vario),80,,bebidas
+smirhoff,80,,bebidas
+hornitos,80,,bebidas
+j curvo tradicional,80,,bebidas
+j curvo especial ,60,,bebidas
+don julio 70,150,,bebidas
+centenario,70,,bebidas
+beileys,75,,bebidas
+licor 43,100,,bebidas
+canti ameretto,55,,bebidas
+kahlua,55,,bebidas
+torres 5,65,,bebidas
+torres 10,80,,bebidas
+bombay,95,,bebidas
+tanqueray,95,,bebidas
+bucanas 12,140,,bebidas
+chivas real 12,120,,bebidas
+jack daniel´s,80,,bebidas
+red label,80,,bebidas
+william l.,60,,bebidas
