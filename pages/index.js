@@ -60,7 +60,7 @@ export default function Home() {
   return(
     <Layout>
       <div className={styles.servicio}>
-        <Box sx={{ width: size.width > 1100 ? '75%' : '65%', marginTop: '100px' }}>
+        <Box sx={{ width: size.width > 1100 ? '75%' : size.width < 900 ? '100%' : '65%', marginTop: size.width < 900 ? '520px' : size.width < 500 ? '500px' : '100px' }}>
           <TabContext value={value}>
             <Box sx={{ borderBottom: 1, borderColor: '#C71D1D' }}>
               <TabList 

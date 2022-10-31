@@ -10,7 +10,15 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome"
 const Caja = () => {
   const { socket } = useContext(SocketContext)
   const [payments, setPayments] = useState([])
-  const [ticket, setTicket] = useState({})
+  const [ticket, setTicket] = useState({
+    mesa: '',
+    pedido: [],
+    status: '',
+    amount: 0,
+    method: 'cash',
+    cash: 0,
+    card: 0
+  })
   const [total, setTotal] = useState(0)
   const [cambio, setCambio] = useState(0)
   const [open, setOpen] = useState(false)
@@ -39,7 +47,10 @@ const Caja = () => {
   }, [socket])
 
   const agregarTiket = (payment) => {
-    setTicket(payment)
+    setTicket({
+      ...ticket,
+      ...payment
+    })
     getTotal(payment)
   }
 
@@ -53,24 +64,13 @@ const Caja = () => {
   }
 
   const handleClose = () => setOpen(false)
-  const cerrarOrden = () => {
-    setOpen(true)
-  }
+  const cerrarOrden = () => setOpen(true)
+  
 
-  const onChange = ({ target: { value } }) => {
-    const cambio = parseInt(value) - total
-    setCambio(cambio)
-  }
-
-  const handleChange = ({ target: { name, value } }) => {
-    if (name === 'cash' || name === 'card') {
-      setTicket({
-        ...ticket,
-        details: {
-          [name]: parseInt(value) 
-        }
-      })
-      console.log(ticket)
+  const onChange = ({ target: { name, value } }) => {
+    if (name === 'cambio') {
+      const cambio = parseInt(value) - total
+      setCambio(cambio)
       return
     }
     setTicket({
@@ -85,17 +85,29 @@ const Caja = () => {
       ...ticket,
       amount: total,
       status: 'paid',
+      cash: ticket.cash === 0 && ticket.method === 'cash' ? total : ticket.cash, 
+      cash: ticket.card === 0 && ticket.method === 'card' ? total : ticket.card, 
     }
     socket.emit('update-payment', update)
-    setTicket({})
+    setTicket({
+      mesa: '',
+      pedido: [],
+      status: '',
+      amount: 0,
+      method: '',
+      cash: 0,
+      card: 0
+    })
     setTotal(0)
     setCambio(0)
     handlePrint()
+    setOpen(false)
   }
 
   const handlePrint = useReactToPrint({
     content: () => ticketRef.current 
   })
+
   return(
     <Layout>
       <div className={styles.caja}>
@@ -142,17 +154,17 @@ const Caja = () => {
             <form style={{color: '#000'}} onSubmit={onSubmit}>
               <h2>TOTAL: $ {total.toFixed(2)}</h2>
               <p>Cambio: $ {isNaN(cambio) ? 0 : cambio.toFixed(2)}</p>
-              <div onChange={handleChange} style={{ display: 'flex', justifyContent: 'space-evenly', margin: '10px 0'}}>
+              <div onChange={onChange} style={{ display: 'flex', justifyContent: 'space-evenly', margin: '10px 0'}}>
+                <div>
+                  <input type="radio" id="cash" name="method" value="cash"/>
+                  <label htmlFor="cash">
+                    <FontAwesomeIcon icon={faMoneyBillWave} />
+                  </label>
+                </div>
                 <div>
                   <input type="radio" id="card" name="method" value="card" />
                   <label htmlFor="card">
                     <FontAwesomeIcon icon={faCreditCard} />
-                  </label>
-                </div>
-                <div>
-                  <input type="radio" id="cash" name="method" value="cash" />
-                  <label htmlFor="cash">
-                    <FontAwesomeIcon icon={faMoneyBillWave} />
                   </label>
                 </div>
                 <div>
@@ -165,11 +177,15 @@ const Caja = () => {
               </div>
               {ticket.method === 'mix' ? 
                 <div>
-                  <input type="text" name="card" onChange={handleChange} placeholder="monto en efectivo"/>
-                  <input type="text" name="cash" onChange={handleChange} placeholder="monto con tarjeta"/>
+                  <label htmlFor="card">Tarjeta:</label>
+                  <input type="text" id="card" name="card" onChange={onChange} placeholder="monto en efectivo"/>
+                  <label htmlFor="cash">Efectivo:</label>
+                  <input type="text" id="cash" name="cash" onChange={onChange} placeholder="monto con tarjeta"/>
                 </div>
               : null}
-              <input type="text" onChange={onChange}/>
+              {ticket.method === 'cash' ?
+                <input type="text" name="cambio" onChange={onChange}/>
+              : null }
               <button>Pagar</button>
               <div hidden>
                 <Tiket

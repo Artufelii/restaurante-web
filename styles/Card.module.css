@@ -9,3 +9,15 @@
   text-align: center;
   cursor: pointer;
 }
+
+@media (max-width: 900px) {
+  .card {
+    width: 40%;
+  }
+}
+
+@media (max-width: 500px) {
+  .card {
+    width: 100%;
+  }
+}
