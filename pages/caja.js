@@ -63,16 +63,6 @@ const Caja = () => {
   }
 
   const handleChange = ({ target: { name, value } }) => {
-    if (name === 'cash' || name === 'card') {
-      setTicket({
-        ...ticket,
-        details: {
-          [name]: parseInt(value) 
-        }
-      })
-      console.log(ticket)
-      return
-    }
     setTicket({
       ...ticket,
       [name]: value,
@@ -96,6 +86,7 @@ const Caja = () => {
   const handlePrint = useReactToPrint({
     content: () => ticketRef.current 
   })
+
   return(
     <Layout>
       <div className={styles.caja}>
@@ -144,15 +135,15 @@ const Caja = () => {
               <p>Cambio: $ {isNaN(cambio) ? 0 : cambio.toFixed(2)}</p>
               <div onChange={handleChange} style={{ display: 'flex', justifyContent: 'space-evenly', margin: '10px 0'}}>
                 <div>
-                  <input type="radio" id="card" name="method" value="card" />
-                  <label htmlFor="card">
-                    <FontAwesomeIcon icon={faCreditCard} />
-                  </label>
-                </div>
-                <div>
                   <input type="radio" id="cash" name="method" value="cash" />
                   <label htmlFor="cash">
                     <FontAwesomeIcon icon={faMoneyBillWave} />
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" id="card" name="method" value="card" />
+                  <label htmlFor="card">
+                    <FontAwesomeIcon icon={faCreditCard} />
                   </label>
                 </div>
                 <div>
@@ -164,12 +155,20 @@ const Caja = () => {
                 </div>
               </div>
               {ticket.method === 'mix' ? 
-                <div>
-                  <input type="text" name="card" onChange={handleChange} placeholder="monto en efectivo"/>
-                  <input type="text" name="cash" onChange={handleChange} placeholder="monto con tarjeta"/>
+                <div style={{display: 'flex', flexDirection: 'column'}}>
+                  <div>
+                    <label htmlFor="card">Tarjeta:</label>
+                    <input type="text" id="card" name="card" onChange={handleChange} placeholder="monto en efectivo"/>
+                  </div>
+                  <div>
+                    <label htmlFor="cash">Efectivo:</label>
+                    <input type="text" id="cash" name="cash" onChange={handleChange} placeholder="monto con tarjeta"/>
+                  </div>
                 </div>
               : null}
-              <input type="text" onChange={onChange}/>
+              {ticket.method === 'cash' ?
+                <input type="text" onChange={onChange}/>
+              : null}
               <button>Pagar</button>
               <div hidden>
                 <Tiket

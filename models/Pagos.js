@@ -8,10 +8,8 @@ const paymentSchema = new Schema({
   date: Date,
   amount: Number,
   method: String,
-  details: {
-    cash: Number,
-    card: Number
-  },
+  cash: Number,
+  card: Number
 }) 
 
 const Payments = mongoose.models.Payment || mongoose.model('Payment', paymentSchema)
