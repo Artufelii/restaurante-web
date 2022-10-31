@@ -58,7 +58,10 @@ const SocketHandler = async (req, res) => {
           pedido: mesa.pedido,
           status: 'pending',
           date: new Date(),
-          amount: 0
+          amount: 0,
+          method: '',
+          cash: 0,
+          card: 0
         }
         const newPayment = new Payments(payment)
         const savedPayment = await newPayment.save()
@@ -66,6 +69,7 @@ const SocketHandler = async (req, res) => {
       })
 
       socket.on('update-payment',async (update) => {
+        console.log(update)
         const updatePayment = await Payments.findByIdAndUpdate(update._id, update)
         io.emit('payment-updated', updatePayment)
       })

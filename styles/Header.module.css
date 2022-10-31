@@ -25,8 +25,11 @@
 .list {
   display: flex;
   list-style: none;
-  justify-content: space-evenly;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
+  padding: 0;
 }
 
 .list a {
@@ -37,4 +40,20 @@
 
 .list a:hover {
   background-color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 800px) {
+  .imageContainer {
+    margin: auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .header {
+    right: 0;
+    left: 0;
+  }
+  .listContainer {
+    width: 50%;
+  }
 }

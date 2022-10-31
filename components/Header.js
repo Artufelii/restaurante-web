@@ -2,13 +2,20 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from '../styles/Header.module.css'
 import Logo from '../Logo.jpg'
+import useWindowSize from '../hooks/useWindowSize'
 
 const Header = () => {
+  const size = useWindowSize()
+
   return(
     <header className={styles.header}>
       <nav className={styles.nav}>
         <div className={styles.imageContainer}>
-          <Image src={Logo} width={100} height={100}/>
+          <Image 
+            src={Logo} 
+            width={size.width < 900 ? 70 : 100 } 
+            height={size.width < 900 ? 70 : 100}
+          />
         </div>
         <div className={styles.listContainer}>
           <ul className={styles.list}>
