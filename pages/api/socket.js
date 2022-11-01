@@ -69,7 +69,6 @@ const SocketHandler = async (req, res) => {
       })
 
       socket.on('update-payment',async (update) => {
-        console.log(update)
         const updatePayment = await Payments.findByIdAndUpdate(update._id, update)
         io.emit('payment-updated', updatePayment)
       })

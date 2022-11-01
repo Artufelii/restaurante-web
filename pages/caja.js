@@ -21,6 +21,7 @@ const Caja = () => {
   })
   const [total, setTotal] = useState(0)
   const [cambio, setCambio] = useState(0)
+  const [valor, setValor] = useState(0)
   const [open, setOpen] = useState(false)
   const ticketRef = useRef()
   
@@ -63,15 +64,17 @@ const Caja = () => {
     setTotal(total)
   }
 
-  const handleClose = () => setOpen(false)
-  const cerrarOrden = () => setOpen(true)
-  
+  const handleClose = () => setOpen(!open)
 
   const onChange = ({ target: { name, value } }) => {
     if (name === 'cambio') {
       const cambio = parseInt(value) - total
       setCambio(cambio)
       return
+    }
+
+    if (name === 'cash' || name === 'card') {
+      setValor(parseInt(value)) 
     }
     setTicket({
       ...ticket,
@@ -85,8 +88,8 @@ const Caja = () => {
       ...ticket,
       amount: total,
       status: 'paid',
+      card: ticket.card === 0 && ticket.method === 'card' ? total : ticket.card, 
       cash: ticket.cash === 0 && ticket.method === 'cash' ? total : ticket.cash, 
-      cash: ticket.card === 0 && ticket.method === 'card' ? total : ticket.card, 
     }
     socket.emit('update-payment', update)
     setTicket({
@@ -147,7 +150,7 @@ const Caja = () => {
           <Button
             text="Cobrar"
             icon={faMoneyBills}
-            onClick={cerrarOrden}
+            onClick={handleClose}
             parameters={null}
           />
           <Modal state={open} handleClose={handleClose}>
@@ -178,9 +181,21 @@ const Caja = () => {
               {ticket.method === 'mix' ? 
                 <div>
                   <label htmlFor="card">Tarjeta:</label>
-                  <input type="text" id="card" name="card" onChange={onChange} placeholder="monto en efectivo"/>
+                  <input
+                    style={{ backgroundColor: '#fff', border: 'none', borderBottom: '1px solid #000', width: 50, color: '#000' }}
+                    type="text"
+                    id="card"
+                    name="card"
+                    onChange={onChange}
+                  />
                   <label htmlFor="cash">Efectivo:</label>
-                  <input type="text" id="cash" name="cash" onChange={onChange} placeholder="monto con tarjeta"/>
+                  <input
+                    style={{ backgroundColor: '#fff', border: 'none', borderBottom: '1px solid #000', width: 50, color: '#000' }}
+                    type="text"
+                    id="cash"
+                    name="cash"
+                    onChange={onChange}
+                  />
                 </div>
               : null}
               {ticket.method === 'cash' ?
