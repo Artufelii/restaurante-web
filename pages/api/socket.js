@@ -37,7 +37,6 @@ const SocketHandler = async (req, res) => {
       socket.on('update-order', async (meal) =>{
         const updatedOrder = await Orders.findByIdAndUpdate(meal._id, {
           ...meal,
-          completed: !meal.completed 
         })
         io.emit('order-updated', updatedOrder)
       })

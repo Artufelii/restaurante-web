@@ -20,19 +20,24 @@ const Ordenes = () => {
 
   useEffect(() => {
     socket.on('order-created', (savedOrder) => {
-      console.log(savedOrder)
       socket.emit('fetch-orders')
     })
   }, [socket])
 
   useEffect(() => {
     socket.on('order-updated', (updatedOrder) => {
+      console.log(updatedOrder)
       socket.emit('fetch-orders')
     })
   }, [socket])
 
   const onClick = (meal) => {
-    socket.emit('update-order', meal)
+    const update = {
+      ...meal,
+      pedido: meal.pedido.map(platillo => ({ ...platillo, status: 'completed' })),
+      completed: true
+    }
+    socket.emit('update-order', update)
   }
 
   return(
@@ -49,7 +54,7 @@ const Ordenes = () => {
                 </tr>
               </thead>
               <tbody>
-                {orden.pedido.map(platillo => 
+                {orden.pedido.filter(platillo => platillo.status === 'pending').map(platillo => 
                   <tr key={platillo._id}>
                     <td>{platillo.cantidad}</td>
                     <td style={{ textAlign: 'left' }}>{platillo.meal_name}</td>

@@ -6,11 +6,11 @@ import Button from './Button'
 import {SocketContext} from "../context/SocketContext";
 
 export default ({ nota, setNota, eliminarPlatillo }) => {
-  const { socket } = useContext(SocketContext)
+  const { socket, mesaToUpdate, setMesaToUpdate } = useContext(SocketContext)
   const [orden, setOrden] = useState({
-    mesa: '',
-    personas: '',
-    obs: '',
+    mesa: mesaToUpdate.mesa ? mesaToUpdate.mesa : '',
+    personas: mesaToUpdate.personas ? mesaToUpdate.personas : '',
+    obs: mesaToUpdate.obs ? mesaToUpdate.obs : '',
     pedido: nota
   })
 
@@ -23,14 +23,19 @@ export default ({ nota, setNota, eliminarPlatillo }) => {
   
   const onSubmit = async (e) => {
     e.preventDefault()
-    //await fetch('http://localhost:3000/api/orders', {
-      //method: 'POST',
-      //body: JSON.stringify(orden),
-      //headers: {
-        //'Content-Type': 'application/json'
-      //}
-    //})
-    socket.emit('create-order', orden)
+
+    if (mesaToUpdate._id) {
+      const update = {
+        ...orden,
+        _id: mesaToUpdate._id,
+        completed: false
+      }
+      socket.emit('update-order', update)
+      setMesaToUpdate([])
+    } else {
+      socket.emit('create-order', orden)
+    }
+
     setOrden({
       mesa: '',
       personas: '',

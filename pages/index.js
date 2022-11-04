@@ -10,7 +10,7 @@ import useWindowSize from '../hooks/useWindowSize';
 import {SocketContext} from '../context/SocketContext';
 
 export default function Home() {
-  const { socket } = useContext(SocketContext)
+  const { socket, mesaToUpdate } = useContext(SocketContext)
   const [value, setValue] = useState('1');
   const [nota, setNota] = useState([]);
   const [meals, setMeals] = useState([]);
@@ -33,6 +33,7 @@ export default function Home() {
     setNota([...nota.concat({
         ...meal,
         cantidad: 1,
+        status: 'pending'
       })
     ])
   }
@@ -56,6 +57,12 @@ export default function Home() {
       setMeals(menu)
     })
   }, []);
+
+  useEffect(() => {
+    if (mesaToUpdate.pedido) {
+      setNota(mesaToUpdate.pedido)
+    }
+  }, [])
   
   return(
     <Layout>

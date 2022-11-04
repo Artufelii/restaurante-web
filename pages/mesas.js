@@ -1,11 +1,13 @@
-import {faMoneyCheckDollar, faPenSquare} from "@fortawesome/free-solid-svg-icons"
-import {useContext, useEffect, useState} from "react";
-import {Button, InfoCard, Layout, Modal, Nota} from "../components"
-import {SocketContext} from "../context/SocketContext";
+import {useContext, useEffect, useState} from 'react'
+import { useRouter } from 'next/router'
+import {faMoneyCheckDollar, faPenSquare, faCircleXmark, faCircleCheck} from "@fortawesome/free-solid-svg-icons"
+import {Button, InfoCard, Layout, Modal} from "../components"
+import {SocketContext} from "../context/SocketContext"
 import styles from '../styles/Mesas.module.css'
 
 const Mesas = () => {
-  const { socket } = useContext(SocketContext)
+  const { socket, setMesaToUpdate } = useContext(SocketContext)
+  const router = useRouter()
   const [mesas, setMesas] = useState([]);
   const [open, setOpen] = useState(false);
 
@@ -21,7 +23,6 @@ const Mesas = () => {
 
   useEffect(() => {
     socket.on('order-created', (savedOrder) => {
-      console.log(savedOrder)
       socket.emit('fetch-orders')
     })
   }, [socket])
@@ -32,9 +33,13 @@ const Mesas = () => {
     })
   }, [socket])
   
-  const handleClose = () => setOpen(false)
+  const handleClose = () => setOpen(!open)
+
   const editarOrden = (mesa) => {
-    setOpen(true)
+    setMesaToUpdate({})
+    setMesaToUpdate(mesa)
+    router.push('/')
+    console.log(mesa)
   }
   
   const cerrarOrden = (mesa) => {
@@ -77,13 +82,33 @@ const Mesas = () => {
                 <Button
                   text='Cerrar Cuenta'
                   icon={faMoneyCheckDollar}
-                  onClick={cerrarOrden}
-                  parameters={mesa}
+                  onClick={handleClose}
+                  parameters={null}
                 />
               </div>
             </div>
             <Modal state={open} handleClose={handleClose}>
-              <Nota nota={mesa.pedido} />
+              <div style={{color:'#000'}}>
+                ¿Estas seguro que quieres cerrar la cuenta de la mesa {mesa.mesa}?
+                <div style={{ display: 'flex', justifyContent: 'stretch' }}>
+                  <div style={{ margin: '10px 5px', width: '100%' }}>
+                    <Button 
+                      text='Cancelar'
+                      icon={faCircleXmark}
+                      onClick={handleClose}
+                      parameters={null}
+                    />
+                  </div>
+                  <div style={{ margin: '10px 5px', width: '100%' }}>
+                    <Button 
+                      text='Aceptar'
+                      icon={faCircleCheck}
+                      onClick={cerrarOrden}
+                      parameters={mesa}
+                    />
+                  </div>
+                </div>
+              </div>
             </Modal>
           </InfoCard>
         )}

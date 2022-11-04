@@ -10,18 +10,11 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome"
 const Caja = () => {
   const { socket } = useContext(SocketContext)
   const [payments, setPayments] = useState([])
-  const [ticket, setTicket] = useState({
-    mesa: '',
-    pedido: [],
-    status: '',
-    amount: 0,
-    method: 'cash',
-    cash: 0,
-    card: 0
-  })
+  const [ticket, setTicket] = useState({})
   const [total, setTotal] = useState(0)
   const [cambio, setCambio] = useState(0)
-  const [valor, setValor] = useState(0)
+  const [cash, setCash] = useState(0)
+  const [card, setCard] = useState(0)
   const [open, setOpen] = useState(false)
   const ticketRef = useRef()
   
@@ -66,6 +59,11 @@ const Caja = () => {
 
   const handleClose = () => setOpen(!open)
 
+  const onBlur = () => {
+    const c = (card + cash) - total
+    setCambio(c) 
+  }
+
   const onChange = ({ target: { name, value } }) => {
     if (name === 'cambio') {
       const cambio = parseInt(value) - total
@@ -73,8 +71,12 @@ const Caja = () => {
       return
     }
 
-    if (name === 'cash' || name === 'card') {
-      setValor(parseInt(value)) 
+    if (name === 'cash') {
+      setCash(parseInt(value))
+    }
+
+    if (name === 'card') {
+      setCard(parseInt(value))
     }
     setTicket({
       ...ticket,
@@ -187,6 +189,7 @@ const Caja = () => {
                     id="card"
                     name="card"
                     onChange={onChange}
+                    onBlur={onBlur}
                   />
                   <label htmlFor="cash">Efectivo:</label>
                   <input
@@ -195,6 +198,7 @@ const Caja = () => {
                     id="cash"
                     name="cash"
                     onChange={onChange}
+                    onBlur={onBlur}
                   />
                 </div>
               : null}
