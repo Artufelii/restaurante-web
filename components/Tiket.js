@@ -42,4 +42,6 @@ const Tiket = forwardRef((props, ref) => {
   ) 
 })
 
+Tiket.displayName = 'Tiket'
+
 export default Tiket
