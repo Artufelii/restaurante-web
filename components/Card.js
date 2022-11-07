@@ -1,6 +1,6 @@
 import styles from '../styles/Card.module.css'
 
-export default ({ meal, agregarNota }) => {
+const Card = ({ meal, agregarNota }) => {
   return(
     <div className={styles.card} onClick={() => agregarNota(meal) }>
       <h2>{ meal.meal_name }</h2>
@@ -8,4 +8,6 @@ export default ({ meal, agregarNota }) => {
     </div>
   )
 }
+
+export default Card
 

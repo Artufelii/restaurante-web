@@ -5,7 +5,7 @@ import styles from '../styles/Nota.module.css'
 import Button from './Button'
 import {SocketContext} from "../context/SocketContext";
 
-export default ({ nota, setNota, eliminarPlatillo }) => {
+const Nota = ({ nota, setNota, eliminarPlatillo }) => {
   const { socket, mesaToUpdate, setMesaToUpdate } = useContext(SocketContext)
   const [orden, setOrden] = useState({
     mesa: mesaToUpdate.mesa ? mesaToUpdate.mesa : '',
@@ -121,5 +121,7 @@ export default ({ nota, setNota, eliminarPlatillo }) => {
     </form>
   ) 
 }
+
+export default Nota
 
  

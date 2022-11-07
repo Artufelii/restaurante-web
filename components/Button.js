@@ -1,7 +1,7 @@
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
 import styles from '../styles/Button.module.css'
 
-export default ({ text, icon=null, onClick, parameters }) => {
+const Button = ({ text, icon=null, onClick, parameters }) => {
   return (
     <button className={styles.button} onClick={() => onClick(parameters) }>
       { icon 
@@ -12,4 +12,6 @@ export default ({ text, icon=null, onClick, parameters }) => {
     </button>
   ) 
 }
+
+export default Button
 

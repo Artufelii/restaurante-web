@@ -1,11 +1,13 @@
 import styles from '../styles/InfoCard.module.css'
 
-export default ({ children }) => {
+const InfoCard = ({ children }) => {
   return(
     <div className={styles.info}>
       {children} 
     </div>
   ) 
 }
+
+export default InfoCard
 
  

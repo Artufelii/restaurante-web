@@ -2,7 +2,7 @@ import Head from 'next/head'
 import styles from '../styles/Home.module.css'
 import Header from './Header'
 
-export default ({ children }) => {
+const Layout = ({ children }) => {
   return(
     <div className={styles.container}>
       <Head>
@@ -15,4 +15,6 @@ export default ({ children }) => {
     </div>
   )
 }
+
+export default Layout
 
