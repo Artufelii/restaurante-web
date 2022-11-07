@@ -8,7 +8,7 @@ const Tiket = forwardRef((props, ref) => {
   return(
     <div className={styles.print} ref={ref}>
       <div>
-        <Image src={Logo} width={100} height={100} />
+        <Image src={Logo} width={100} height={100} alt="El Rincon"/>
       </div>
       <div>
         <p style={{ textAlign: 'right' }}>{new Date().toLocaleDateString()}</p>

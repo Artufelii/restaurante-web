@@ -12,7 +12,7 @@ const style = {
   p: 4,
 }
 
-const Modal = ({ children, state, handleClose }) => {
+const CustomModal = ({ children, state, handleClose }) => {
   return(
     <div>
       <Modal
@@ -27,5 +27,5 @@ const Modal = ({ children, state, handleClose }) => {
   ) 
 }
 
-export default Modal
+export default CustomModal
 
