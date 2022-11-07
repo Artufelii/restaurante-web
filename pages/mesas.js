@@ -1,7 +1,7 @@
 import {useContext, useEffect, useState} from 'react'
 import { useRouter } from 'next/router'
 import {faMoneyCheckDollar, faPenSquare, faCircleXmark, faCircleCheck} from "@fortawesome/free-solid-svg-icons"
-import {Button, InfoCard, Layout, Modal} from "../components"
+import {Button, InfoCard, Layout, CustomModal} from "../components"
 import {SocketContext} from "../context/SocketContext"
 import styles from '../styles/Mesas.module.css'
 
@@ -87,7 +87,7 @@ const Mesas = () => {
                 />
               </div>
             </div>
-            <Modal state={open} handleClose={handleClose}>
+            <CustomModal state={open} handleClose={handleClose}>
               <div style={{color:'#000'}}>
                 ¿Estas seguro que quieres cerrar la cuenta de la mesa {mesa.mesa}?
                 <div style={{ display: 'flex', justifyContent: 'stretch' }}>
@@ -109,7 +109,7 @@ const Mesas = () => {
                   </div>
                 </div>
               </div>
-            </Modal>
+            </CustomModal>
           </InfoCard>
         )}
       </div>

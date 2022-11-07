@@ -1,6 +1,6 @@
 import {useContext, useEffect, useRef, useState} from "react"
 import {faCreditCard, faMoneyBill, faMoneyBills, faMoneyBillWave} from "@fortawesome/free-solid-svg-icons"
-import {Button, InfoCard, Layout, Modal} from "../components"
+import {Button, InfoCard, Layout, CustomModal} from "../components"
 import styles from '../styles/Tiket.module.css'
 import {SocketContext} from "../context/SocketContext"
 import {useReactToPrint} from "react-to-print"
@@ -155,7 +155,7 @@ const Caja = () => {
             onClick={handleClose}
             parameters={null}
           />
-          <Modal state={open} handleClose={handleClose}>
+          <CustomModal state={open} handleClose={handleClose}>
             <form style={{color: '#000'}} onSubmit={onSubmit}>
               <h2>TOTAL: $ {total.toFixed(2)}</h2>
               <p>Cambio: $ {isNaN(cambio) ? 0 : cambio.toFixed(2)}</p>
@@ -215,7 +215,7 @@ const Caja = () => {
                 />
               </div>
             </form>
-          </Modal>
+          </CustomModal>
         </div>
       </div>
     </Layout>
