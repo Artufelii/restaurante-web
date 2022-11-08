@@ -7,7 +7,12 @@ export const useSocket = () => {
     //transports: ['websocket']
   //}), [path])
   const url = process.env.NEXT_PUBLIC_HOST
-  fetch(url)
+  fetch(url, {
+    mode: 'cors',
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+    }
+  })
   const socket = io()
 
   return {socket}
