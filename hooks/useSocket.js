@@ -8,7 +8,7 @@ export const useSocket = () => {
   //}), [path])
   const url = process.env.NEXT_PUBLIC_HOST
   fetch(url, {
-    mode: 'cors',
+    mode: 'no-cors',
     headers: {
       'Access-Control-Allow-Origin': '*',
     }
