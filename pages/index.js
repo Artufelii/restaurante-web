@@ -53,7 +53,7 @@ export default function Home() {
   }
 
   useEffect(() => {
-    socket.on('loading-meals', menu => {
+    socket.on('loading-meals', (menu) => {
       setMeals(menu)
     })
   }, []);
