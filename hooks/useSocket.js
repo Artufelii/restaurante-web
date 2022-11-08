@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+//import { useMemo } from 'react'
 import io from 'socket.io-client'
 
 export const useSocket = () => {
@@ -6,7 +6,8 @@ export const useSocket = () => {
   //const socket = useMemo(() => io.connect(path, {
     //transports: ['websocket']
   //}), [path])
-  fetch(`${process.env.NEXT_PUBLIC_HOST}/api/socket`)
+  const url = process.env.NEXT_PUBLIC_HOST
+  fetch(url)
   const socket = io()
 
   return {socket}
