@@ -26,6 +26,11 @@
   text-align: center;
 }
 
+.error {
+  color: #c71d1d;
+  margin: 2px 0;
+}
+
 .pedido {
   width: 100%;
   min-height: 150px;

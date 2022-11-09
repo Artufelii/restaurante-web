@@ -37,17 +37,8 @@
     width: 100%;
     height: auto;
     position: fixed;
-    top: 110px;
-    padding: 0 30px;
-  }
-}
-
-@media (max-width: 500px) {
-  .nota {
-    width: 100%;
-    height: auto;
-    position: fixed;
     top: 90px;
     padding: 0 30px;
   }
 }
+

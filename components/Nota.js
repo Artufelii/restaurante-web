@@ -7,6 +7,7 @@ import {SocketContext} from "../context/SocketContext";
 
 const Nota = ({ nota, setNota, eliminarPlatillo }) => {
   const { socket, mesaToUpdate, setMesaToUpdate } = useContext(SocketContext)
+  const [error, setError] = useState('');
   const [orden, setOrden] = useState({
     mesa: mesaToUpdate.mesa ? mesaToUpdate.mesa : '',
     personas: mesaToUpdate.personas ? mesaToUpdate.personas : '',
@@ -23,6 +24,10 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
   
   const onSubmit = async (e) => {
     e.preventDefault()
+    if (orden.mesa === '') {
+      setError('Este campo es obligatorio')
+      return
+    }
 
     if (mesaToUpdate._id) {
       const update = {
@@ -42,7 +47,6 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
       obs: '',
       pedido: []
     })
-
     setNota([])
   }
 
@@ -51,6 +55,7 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
       ...orden,
       [name]: value
     })
+    setError('')
   }
 
   return(
@@ -65,6 +70,7 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
           value={orden.mesa}
           onChange={handleChange}
         />
+        {error !== '' ? <p className={styles.error}>{error}</p> : null}
       </div>
       <div className={styles.inputContainer}>
         <label htmlFor="personas">N° de Personas</label>

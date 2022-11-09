@@ -4,7 +4,7 @@ import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
-import {Card, Layout, Nota} from '../components'
+import {Card, Layout, Nota, Button} from '../components'
 import styles from '../styles/Servicio.module.css'
 import useWindowSize from '../hooks/useWindowSize';
 import {SocketContext} from '../context/SocketContext';
@@ -12,6 +12,7 @@ import {SocketContext} from '../context/SocketContext';
 export default function Home() {
   const { socket, mesaToUpdate } = useContext(SocketContext)
   const [value, setValue] = useState('1');
+  const [hidden, setHidden] = useState(false);
   const [nota, setNota] = useState([]);
   const [meals, setMeals] = useState([]);
   const size = useWindowSize()
@@ -52,6 +53,10 @@ export default function Home() {
     return setNota(newNota)
   }
 
+  const finalizarOrden = () => {
+    setHidden(false)
+  }
+
   useEffect(() => {
     socket.on('loading-meals', (menu) => {
       setMeals(menu)
@@ -63,11 +68,19 @@ export default function Home() {
       setNota(mesaToUpdate.pedido)
     }
   }, [])
+
+  useEffect(() => {
+    if (size.width < 900) {
+      setHidden(true)
+    } else {
+      setHidden(false)
+    }
+  }, [size])
   
   return(
     <Layout>
       <div className={styles.servicio}>
-        <Box sx={{ width: size.width > 1100 ? '75%' : size.width < 900 ? '100%' : '65%', marginTop: size.width < 900 ? '520px' : size.width < 500 ? '500px' : '100px' }}>
+        <Box sx={{ width: size.width > 1100 ? '75%' : size.width < 900 ? '100%' : '65%', marginTop: '130px' }}>
           <TabContext value={value}>
             <Box sx={{ borderBottom: 1, borderColor: '#C71D1D' }}>
               <TabList 
@@ -172,11 +185,14 @@ export default function Home() {
           </TabContext>
         </Box>
         <div className={styles.nota}>
-          <Nota
-            nota={nota}
-            setNota={setNota}
-            eliminarPlatillo={eliminarPlatillo}
-          />
+          {hidden 
+            ? <Button text="Finalizar Orden" onClick={finalizarOrden} parameters={null} />
+            : <Nota
+              nota={nota}
+              setNota={setNota}
+              eliminarPlatillo={eliminarPlatillo}
+            />
+          }
         </div>
       </div>
     </Layout>
