@@ -4,7 +4,7 @@ import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
-import {Card, Layout, Nota, Button} from '../components'
+import {Card, Layout, Nota, Button, CustomModal} from '../components'
 import styles from '../styles/Servicio.module.css'
 import useWindowSize from '../hooks/useWindowSize';
 import {SocketContext} from '../context/SocketContext';
@@ -54,7 +54,7 @@ export default function Home() {
   }
 
   const finalizarOrden = () => {
-    setHidden(false)
+    setHidden(!hidden)
   }
 
   useEffect(() => {
@@ -69,14 +69,6 @@ export default function Home() {
     }
   }, [])
 
-  useEffect(() => {
-    if (size.width < 900) {
-      setHidden(true)
-    } else {
-      setHidden(false)
-    }
-  }, [size])
-  
   return(
     <Layout>
       <div className={styles.servicio}>
@@ -185,7 +177,7 @@ export default function Home() {
           </TabContext>
         </Box>
         <div className={styles.nota}>
-          {hidden 
+          {size.width < 900 
             ? <Button text="Finalizar Orden" onClick={finalizarOrden} parameters={null} />
             : <Nota
               nota={nota}
@@ -194,6 +186,13 @@ export default function Home() {
             />
           }
         </div>
+        <CustomModal state={hidden} handleClose={finalizarOrden}>
+          <Nota
+            nota={nota}
+            setNota={setNota}
+            eliminarPlatillo={eliminarPlatillo}
+          />
+        </CustomModal>
       </div>
     </Layout>
   )
