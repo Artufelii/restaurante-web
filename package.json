@@ -17,6 +17,8 @@
     "@mui/lab": "^5.0.0-alpha.102",
     "@mui/material": "^5.10.8",
     "@mui/styled-engine-sc": "^5.10.6",
+    "bcrypt": "^5.1.0",
+    "jsonwebtoken": "^8.5.1",
     "mongoose": "^6.6.5",
     "mysql2": "^2.3.3",
     "next": "12.3.1",

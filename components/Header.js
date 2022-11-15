@@ -1,13 +1,22 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import {faBars} from "@fortawesome/free-solid-svg-icons"
 import styles from '../styles/Header.module.css'
 import Logo from '../Logo.jpg'
 import useWindowSize from '../hooks/useWindowSize'
+import {useState} from 'react'
+import CustomModal from './CustomModal'
 
 const Header = () => {
   const size = useWindowSize()
+  const [show, setShow] = useState(false);
 
-  return(
+  const handleClose = () => {
+    setShow(!show)
+  }
+  
+return(
     <header className={styles.header}>
       <nav className={styles.nav}>
         <div className={styles.imageContainer}>
@@ -18,7 +27,11 @@ const Header = () => {
           />
         </div>
         <div className={styles.listContainer}>
-          <ul className={styles.list}>
+          {size.width < 900 
+            ? <div className={styles.iconContainer} onClick={handleClose}>
+                <FontAwesomeIcon icon={faBars} />
+              </div>
+            : <ul className={styles.list}>
             <li>
               <Link href="/">
                 <a>Menu</a>
@@ -40,7 +53,32 @@ const Header = () => {
               </Link>
             </li>
           </ul>
+          }
         </div>
+        <CustomModal state={show} handleClose={handleClose}>
+          <ul>
+            <li>
+              <Link href="/">
+                <a>Menu</a>
+              </Link>
+            </li>
+            <li>
+              <Link href="/ordenes">
+                <a>Ordenes</a>
+              </Link>
+            </li>
+            <li>
+              <Link href="/mesas">
+                <a>Mesas</a>
+              </Link>
+            </li>
+            <li>
+              <Link href="/caja">
+                <a>Caja</a>
+              </Link>
+            </li>
+          </ul>
+        </CustomModal>
       </nav>
     </header>
   )

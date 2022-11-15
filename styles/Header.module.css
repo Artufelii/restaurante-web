@@ -42,9 +42,13 @@
   background-color: rgba(255, 255, 255, 0.5);
 }
 
-@media (max-width: 800px) {
-  .imageContainer {
-    margin: auto;
+.iconContainer {
+  cursor: pointer,
+}
+
+@media (max-width: 900px) {
+  .listContainer {
+    width: 100px;
   }
 }
 
@@ -54,6 +58,6 @@
     left: 0;
   }
   .listContainer {
-    width: 50%;
+    width: 50px;
   }
 }
