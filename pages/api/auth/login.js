@@ -1,49 +1,40 @@
+import bcrypt from 'bcrypt'
+import jwt from 'jsonwebtoken'
 import { mongoConnect } from "../../../config/db";
 import Users from "../../../models/Users";
 
 export default async function handler(req, res) {
-  const { _id, name, username, password, role } = req.body
+  const { username, password } = req.body
   await mongoConnect()
   switch (req.method) {
-    case 'GET':
-      const orders = await Meals.find() 
+    case 'POST': 
+      const response = await Users.findOne({username})
+      if (!response) {
+        res
+          .status(404)
+          .send({msg: 'Usuario o contraseña incorrecto'})
+        return
+      }
 
-      res
-        .status(200)
-        .send(orders)
-    break;
+      const match = await bcrypt.compare(password, response.password)
+      if (!match) {
+        res
+          .status(404)
+          .send({msg: 'Usuario o contraseña incorrecto'})
+        return
+      }
 
-    case 'POST':
-
-      await Meals.create({
-        meal_name,
-        meal_price,
-        meal_type,
-        meal_desc,
-      })
-      
-      res
-        .status(201)
-        .send({msg: 'Meal creada con exito'})
-    break;
-
-    case 'PUT':
-      await Meals.findByIdAndUpdate(_id, {
-        meal_name,
-        meal_price,
-        meal_type,
-        meal_desc,
-      })
+      const token = jwt.sign({
+          name: response.name, 
+          username: response.username, 
+          role: response.role
+        }, 
+        'Misuperultrasecreto',
+        {expiresIn: '9h'}
+      )
 
       res
         .status(201)
-        .send({msg: 'Meal actualizada con exito'})
-    break;
-
-    case 'DELETE':
-      await Meals.findByIdAndDelete(_id)
-      res
-        .status(201)
-        .send({msg: 'Meal actualizada con exito'})
+        .send({token})
   }
 }

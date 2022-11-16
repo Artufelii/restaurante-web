@@ -8,8 +8,11 @@ export default async function handler(req, res) {
   switch (req.method) {
     case 'POST':
       const user = await Users.find({name})
-      if (user) {
-        res.send({msg: 'Usuario ya registrado'})
+      if (user.length > 0) {
+        res
+          .status(404)
+          .send({msg: 'Usuario ya registrado'})
+        return
       }
 
       const hash = bcrypt.hashSync(password, 10)

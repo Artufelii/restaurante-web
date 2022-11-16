@@ -56,28 +56,30 @@ return(
           }
         </div>
         <CustomModal state={show} handleClose={handleClose}>
-          <ul>
-            <li>
-              <Link href="/">
-                <a>Menu</a>
-              </Link>
-            </li>
-            <li>
-              <Link href="/ordenes">
-                <a>Ordenes</a>
-              </Link>
-            </li>
-            <li>
-              <Link href="/mesas">
-                <a>Mesas</a>
-              </Link>
-            </li>
-            <li>
-              <Link href="/caja">
-                <a>Caja</a>
-              </Link>
-            </li>
-          </ul>
+          <div style={{ color: '#000' }}>
+            <ul>
+              <li>
+                <Link href="/">
+                  <a>Menu</a>
+                </Link>
+              </li>
+              <li>
+                <Link href="/ordenes">
+                  <a>Ordenes</a>
+                </Link>
+              </li>
+              <li>
+                <Link href="/mesas">
+                  <a>Mesas</a>
+                </Link>
+              </li>
+              <li>
+                <Link href="/caja">
+                  <a>Caja</a>
+                </Link>
+              </li>
+            </ul>
+          </div>
         </CustomModal>
       </nav>
     </header>
