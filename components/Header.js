@@ -52,6 +52,11 @@ return(
                 <a>Caja</a>
               </Link>
             </li>
+            <li>
+              <Link href="/login">
+                <a>Log In</a>
+              </Link>
+            </li>
           </ul>
           }
         </div>
@@ -75,6 +80,11 @@ return(
             <div className={styles.modalLink}>
               <Link href="/caja">
                 <a>Caja</a>
+              </Link>
+            </div>
+            <div className={styles.modalLink}>
+              <Link href="/login">
+                <a>Log In</a>
               </Link>
             </div>
           </div>

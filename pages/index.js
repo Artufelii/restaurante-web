@@ -15,6 +15,7 @@ export default function Home() {
   const [hidden, setHidden] = useState(false);
   const [nota, setNota] = useState([]);
   const [meals, setMeals] = useState([]);
+  const [cantidad, setCantidad] = useState(0);
   const size = useWindowSize()
 
   const handleChange = (e, newValue) => {
@@ -29,8 +30,10 @@ export default function Home() {
           cantidad: x.cantidad + 1,
         }) 
         : x)
+      setCantidad(cantidad + 1)
       return setNota(newNota)
     }
+    setCantidad(cantidad + 1)
     setNota([...nota.concat({
         ...meal,
         cantidad: 1,
@@ -41,6 +44,7 @@ export default function Home() {
 
   const eliminarPlatillo = (meal) => {
     if (meal.cantidad === 1) {
+      setCantidad(cantidad - 1)
       return setNota(nota.filter(x => x.meal_name !== meal.meal_name))
     }
 
@@ -50,6 +54,7 @@ export default function Home() {
         cantidad: x.cantidad - 1,
       }) 
       : x)
+    setCantidad(cantidad - 1)
     return setNota(newNota)
   }
 
@@ -178,7 +183,16 @@ export default function Home() {
         </Box>
         <div className={styles.nota}>
           {size.width < 900 
-            ? <Button text="Finalizar Orden" onClick={finalizarOrden} parameters={null} />
+            ? <>
+                {cantidad > 0 
+                  ? <p className={styles.platillos}>{cantidad > 9 
+                      ? '+9' 
+                      : cantidad}
+                    </p>
+                  : null
+                }
+                <Button text="Finalizar Orden" onClick={finalizarOrden} parameters={null} />
+              </>
             : <Nota
               nota={nota}
               setNota={setNota}
