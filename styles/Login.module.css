@@ -8,8 +8,8 @@
 }
 
 .loginForm {
-  width: 400px;
-  height: 300px;
+  width: 300px;
+  min-height: 400px;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
