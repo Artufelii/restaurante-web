@@ -4,13 +4,14 @@ import { Button } from '../components'
 import styles from '../styles/Login.module.css'
 import Logo from '../Logo.jpg'
 
-const login = () => {
+const Login = () => {
   const form = useRef(null)
 
   const onSubmit = async (e) => {
     e.preventDefault()
-    const data = new FormData(form.current)
-    const response = await fetch('/api/auth/login', {
+    const formData = new FormData(form.current)
+    const data = JSON.stringify(Object.fromEntries(formData))
+    const response = await fetch('http://localhost:3000/api/auth/login', {
       method: 'POST',
       data,
       headers: {
@@ -35,4 +36,4 @@ const login = () => {
   ) 
 }
 
-export default login
+export default Login
