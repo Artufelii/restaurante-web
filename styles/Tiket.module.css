@@ -47,7 +47,23 @@
   margin: 5px 0;
 }
 
-
 .info {
   text-align: right;
+}
+
+@media (max-width: 500px) {
+  .cuentas {
+    top: 500px;
+    left: 30px;
+    right: 30px;
+    width: auto;
+  }
+  
+  .ticket {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    left: 30px;
+    width: auto;
+  }
 }

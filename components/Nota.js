@@ -5,7 +5,7 @@ import styles from '../styles/Nota.module.css'
 import Button from './Button'
 import {SocketContext} from "../context/SocketContext";
 
-const Nota = ({ nota, setNota, eliminarPlatillo }) => {
+const Nota = ({ nota, setNota, eliminarPlatillo, setCantidad }) => {
   const { socket, mesaToUpdate, setMesaToUpdate } = useContext(SocketContext)
   const [error, setError] = useState('');
   const [orden, setOrden] = useState({
@@ -25,7 +25,12 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
   const onSubmit = async (e) => {
     e.preventDefault()
     if (orden.mesa === '') {
-      setError('Este campo es obligatorio')
+      setError('No has agregado la mesa')
+      return
+    }
+
+    if (orden.pedido.length === 0) {
+      setError('No has agregado ningun platillo')
       return
     }
 
@@ -48,6 +53,7 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
       pedido: []
     })
     setNota([])
+    setCantidad(0)
   }
 
   const handleChange = ({target: { name, value }}) => {
@@ -61,6 +67,7 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
   return(
     <form className={styles.form} onSubmit={onSubmit}>
       <h2>¡Nuevo Pedido!</h2>
+      {error !== '' ? <p className={styles.error}>{error}</p> : null}
       <div className={styles.inputContainer}>
         <label htmlFor="mesa">N° de Mesa</label>
         <input
@@ -70,7 +77,6 @@ const Nota = ({ nota, setNota, eliminarPlatillo }) => {
           value={orden.mesa}
           onChange={handleChange}
         />
-        {error !== '' ? <p className={styles.error}>{error}</p> : null}
       </div>
       <div className={styles.inputContainer}>
         <label htmlFor="personas">N° de Personas</label>

@@ -9,6 +9,7 @@ const Mesas = () => {
   const { socket, setMesaToUpdate } = useContext(SocketContext)
   const router = useRouter()
   const [mesas, setMesas] = useState([]);
+  const [mesaToClose, setMesaToClose] = useState({});
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -33,7 +34,12 @@ const Mesas = () => {
     })
   }, [socket])
   
-  const handleClose = () => setOpen(!open)
+  const handleClose = (mesa=null) => {
+    if (mesa) {
+      setMesaToClose(mesa)
+    }
+    setOpen(!open)
+  } 
 
   const editarOrden = (mesa) => {
     setMesaToUpdate({})
@@ -43,6 +49,7 @@ const Mesas = () => {
   }
   
   const cerrarOrden = (mesa) => {
+    setOpen(false)
     socket.emit('delete-order', mesa)
     socket.emit('create-payment', mesa)
   }
@@ -83,35 +90,35 @@ const Mesas = () => {
                   text='Cerrar Cuenta'
                   icon={faMoneyCheckDollar}
                   onClick={handleClose}
-                  parameters={null}
+                  parameters={mesa}
                 />
               </div>
             </div>
-            <CustomModal state={open} handleClose={handleClose}>
-              <div style={{color:'#000'}}>
-                ¿Estas seguro que quieres cerrar la cuenta de la mesa {mesa.mesa}?
-                <div style={{ display: 'flex', justifyContent: 'stretch' }}>
-                  <div style={{ margin: '10px 5px', width: '100%' }}>
-                    <Button 
-                      text='Cancelar'
-                      icon={faCircleXmark}
-                      onClick={handleClose}
-                      parameters={null}
-                    />
-                  </div>
-                  <div style={{ margin: '10px 5px', width: '100%' }}>
-                    <Button 
-                      text='Aceptar'
-                      icon={faCircleCheck}
-                      onClick={cerrarOrden}
-                      parameters={mesa}
-                    />
-                  </div>
-                </div>
-              </div>
-            </CustomModal>
           </InfoCard>
         )}
+        <CustomModal state={open} handleClose={handleClose}>
+          <div style={{color:'#000'}}>
+            ¿Estas seguro que quieres cerrar la cuenta de la mesa {mesaToClose.mesa}?
+            <div style={{ display: 'flex', justifyContent: 'stretch' }}>
+              <div style={{ margin: '10px 5px', width: '100%' }}>
+                <Button 
+                  text='Cancelar'
+                  icon={faCircleXmark}
+                  onClick={handleClose}
+                  parameters={null}
+                />
+              </div>
+              <div style={{ margin: '10px 5px', width: '100%' }}>
+                <Button 
+                  text='Aceptar'
+                  icon={faCircleCheck}
+                  onClick={cerrarOrden}
+                  parameters={mesaToClose}
+                />
+              </div>
+            </div>
+          </div>
+        </CustomModal>
       </div>
     </Layout>
   )

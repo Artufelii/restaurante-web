@@ -191,12 +191,13 @@ export default function Home() {
                     </p>
                   : null
                 }
-                <Button text="Finalizar Orden" onClick={finalizarOrden} parameters={null} />
+                <Button text="Revisar Orden" onClick={finalizarOrden} parameters={null} />
               </>
             : <Nota
               nota={nota}
               setNota={setNota}
               eliminarPlatillo={eliminarPlatillo}
+              setCantidad={setCantidad}
             />
           }
         </div>
@@ -205,6 +206,7 @@ export default function Home() {
             nota={nota}
             setNota={setNota}
             eliminarPlatillo={eliminarPlatillo}
+            setCantidad={setCantidad}
           />
         </CustomModal>
       </div>
