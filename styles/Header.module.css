@@ -58,6 +58,10 @@
   padding: 10px;
 }
 
+.modalLink a {
+  cursor: pointer;
+}
+
 @media (max-width: 900px) {
   .listContainer {
     width: 100px;

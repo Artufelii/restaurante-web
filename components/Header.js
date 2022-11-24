@@ -1,3 +1,5 @@
+import {useEffect, useState} from 'react'
+import {useRouter} from 'next/router'
 import Image from 'next/image'
 import Link from 'next/link'
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
@@ -5,18 +7,31 @@ import {faBars} from "@fortawesome/free-solid-svg-icons"
 import styles from '../styles/Header.module.css'
 import Logo from '../Logo.jpg'
 import useWindowSize from '../hooks/useWindowSize'
-import {useState} from 'react'
 import CustomModal from './CustomModal'
+import {verifyToken} from '../helpers'
 
 const Header = () => {
   const size = useWindowSize()
   const [show, setShow] = useState(false);
+  const [user, setUser] = useState({});
 
   const handleClose = () => {
     setShow(!show)
   }
-  
-return(
+  const logout = () => {
+    setUser({})
+    sessionStorage.removeItem('token')
+  }
+
+  useEffect(() => {
+    const token = sessionStorage.getItem('token')
+    if (token) {
+      const decoded = verifyToken(token)
+      setUser(decoded)
+    }
+  }, [])
+
+  return(
     <header className={styles.header}>
       <nav className={styles.nav}>
         <div className={styles.imageContainer}>
@@ -37,26 +52,44 @@ return(
                 <a>Menu</a>
               </Link>
             </li>
-            <li>
-              <Link href="/ordenes">
-                <a>Ordenes</a>
-              </Link>
-            </li>
-            <li>
-              <Link href="/mesas">
-                <a>Mesas</a>
-              </Link>
-            </li>
-            <li>
-              <Link href="/caja">
-                <a>Caja</a>
-              </Link>
-            </li>
-            <li>
-              <Link href="/login">
-                <a>Log In</a>
-              </Link>
-            </li>
+            { user.role === 'cocina' || 
+              user.role === 'servicio' ||
+              user.role === 'admin' ? 
+                <>
+                  <li>
+                    <Link href="/ordenes">
+                      <a>Ordenes</a>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/mesas">
+                      <a>Mesas</a>
+                    </Link>
+                  </li>
+                </>
+              : null
+            }
+            {user.role === 'caja' ||
+              user.role === 'admin' ? 
+                <li>
+                  <Link href="/caja">
+                    <a>Caja</a>
+                  </Link>
+                </li>
+              : null
+            }
+            {!user.role 
+              ? <li>
+                  <Link href="/login">
+                    <a>Log In</a>
+                  </Link>
+                </li>
+              : <li onClick={logout}>
+                  <a>
+                    Log Out
+                  </a>
+                </li>
+            }
           </ul>
           }
         </div>
@@ -67,26 +100,44 @@ return(
                 <a>Menu</a>
               </Link>
             </div>
-            <div className={styles.modalLink}>
-              <Link href="/ordenes">
-                <a>Ordenes</a>
-              </Link>
-            </div>
-            <div className={styles.modalLink}>
-              <Link href="/mesas">
-                <a>Mesas</a>
-              </Link>
-            </div>
-            <div className={styles.modalLink}>
-              <Link href="/caja">
-                <a>Caja</a>
-              </Link>
-            </div>
-            <div className={styles.modalLink}>
-              <Link href="/login">
-                <a>Log In</a>
-              </Link>
-            </div>
+            { user.role === 'cocina' || 
+              user.role === 'servicio' ||
+              user.role === 'admin' ? 
+                <>
+                  <div className={styles.modalLink}>
+                    <Link href="/ordenes">
+                      <a>Ordenes</a>
+                    </Link>
+                  </div>
+                  <div className={styles.modalLink}>
+                    <Link href="/mesas">
+                      <a>Mesas</a>
+                    </Link>
+                  </div>
+                </>
+              : null
+            }
+            {user.role === 'caja' ||
+              user.role === 'admin' ? 
+                <div className={styles.modalLink}>
+                  <Link href="/caja">
+                    <a>Caja</a>
+                  </Link>
+                </div>
+              : null
+            }
+            {!user.role 
+              ? <div className={styles.modalLink}>
+                  <Link href="/login">
+                    <a>Log In</a>
+                  </Link>
+                </div>
+              : <div className={styles.modalLink} onClick={logout}>
+                  <Link href='/'>
+                    <a>Log Out</a>
+                  </Link>
+                </div>
+            }
           </div>
         </CustomModal>
       </nav>

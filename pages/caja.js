@@ -1,4 +1,5 @@
 import {useContext, useEffect, useRef, useState} from "react"
+import {useRouter} from "next/router"
 import {faCreditCard, faMoneyBill, faMoneyBills, faMoneyBillWave} from "@fortawesome/free-solid-svg-icons"
 import {Button, InfoCard, Layout, CustomModal} from "../components"
 import styles from '../styles/Tiket.module.css'
@@ -6,9 +7,11 @@ import {SocketContext} from "../context/SocketContext"
 import {useReactToPrint} from "react-to-print"
 import Tiket from "../components/Tiket"
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome"
+import {verifyToken} from "../helpers"
 
 const Caja = () => {
   const { socket } = useContext(SocketContext)
+  const router = useRouter()
   const [payments, setPayments] = useState([])
   const [ticket, setTicket] = useState({})
   const [total, setTotal] = useState(0)
@@ -17,6 +20,20 @@ const Caja = () => {
   const [card, setCard] = useState(0)
   const [open, setOpen] = useState(false)
   const ticketRef = useRef()
+
+  useEffect(() => {
+    const token = sessionStorage.getItem('token')
+    if (!token) {
+      router.push('/login')
+      return
+    }
+
+    const decoded = verifyToken(token)
+
+    if (decoded.role !== 'admin' && decoded.role !== 'caja') {
+      router.push('/')
+    }
+  }, [])
   
   useEffect(() => {
     socket.emit('fetch-payments')
@@ -39,6 +56,7 @@ const Caja = () => {
       socket.emit('fetch-payments')
     })
   }, [socket])
+
 
   const agregarTiket = (payment) => {
     setTicket({
@@ -203,9 +221,20 @@ const Caja = () => {
                 </div>
               : null}
               {ticket.method === 'cash' ?
-                <input type="text" name="cambio" onChange={onChange}/>
+                <>
+                  <label htmlFor="cambio">Efectivo:</label>
+                  <input 
+                    style={{ backgroundColor: '#fff', border: 'none', borderBottom: '1px solid #000', width: 50, color: '#000' }}
+                    type="text" 
+                    name="cambio" 
+                    id="cambio"
+                    onChange={onChange}
+                  />
+                </>
               : null }
-              <button>Pagar</button>
+              <div style={{ marginTop: '10px'}}>
+                <Button text="Pagar" onClick={() => {}} parameters={null} />
+              </div>
               <div hidden>
                 <Tiket
                   ticket={ticket}

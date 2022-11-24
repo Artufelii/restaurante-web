@@ -4,6 +4,7 @@ import {faMoneyCheckDollar, faPenSquare, faCircleXmark, faCircleCheck} from "@fo
 import {Button, InfoCard, Layout, CustomModal} from "../components"
 import {SocketContext} from "../context/SocketContext"
 import styles from '../styles/Mesas.module.css'
+import {verifyToken} from '../helpers'
 
 const Mesas = () => {
   const { socket, setMesaToUpdate } = useContext(SocketContext)
@@ -11,6 +12,20 @@ const Mesas = () => {
   const [mesas, setMesas] = useState([]);
   const [mesaToClose, setMesaToClose] = useState({});
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const token = sessionStorage.getItem('token')
+    if (!token) {
+      router.push('/login')
+      return
+    }
+
+    const decoded = verifyToken(token)
+
+    if (decoded.role !== 'admin' && decoded.role !== 'servicio' && decoded.role !== 'cocina') {
+      router.push('/')
+    }
+  }, [])
 
   useEffect(() => {
     socket.emit('fetch-orders')

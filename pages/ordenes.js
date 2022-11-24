@@ -1,12 +1,29 @@
 import {faCheck} from "@fortawesome/free-solid-svg-icons"
+import {useRouter} from "next/router";
 import {useContext, useEffect, useState} from "react";
 import {InfoCard, Layout, Button} from "../components"
 import {SocketContext} from "../context/SocketContext";
+import {verifyToken} from "../helpers";
 import styles from '../styles/Ordenes.module.css'
 
 const Ordenes = () => {
   const { socket } = useContext(SocketContext)
+  const router = useRouter()
   const [ordenes, setOrdenes] = useState([]);
+
+  useEffect(() => {
+    const token = sessionStorage.getItem('token')
+    if (!token) {
+      router.push('/login')
+      return
+    }
+
+    const decoded = verifyToken(token)
+
+    if (decoded.role !== 'admin' && decoded.role !== 'servicio' && decoded.role !== 'cocina') {
+      router.push('/')
+    }
+  }, [])
 
   useEffect(() => {
     socket.emit('fetch-orders')
