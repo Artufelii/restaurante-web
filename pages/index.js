@@ -5,6 +5,7 @@ import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import {Card, Layout, Nota, Button, CustomModal} from '../components'
+import { compare } from '../helpers'
 import styles from '../styles/Servicio.module.css'
 import useWindowSize from '../hooks/useWindowSize';
 import {SocketContext} from '../context/SocketContext';
@@ -103,6 +104,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'entrada')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -111,6 +113,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'pastas')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -119,6 +122,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'ensaladas')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -127,6 +131,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'tacos y gringas')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -135,6 +140,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'hamburgesas hot dogs')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -143,6 +149,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'baguetts')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -151,6 +158,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'snacks')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -159,6 +167,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'platillos')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -167,6 +176,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'cortes')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>
@@ -175,6 +185,7 @@ export default function Home() {
               <div className={styles.menu}>
                 {meals
                   .filter(x => x.meal_type === 'bebidas')
+                  .sort(compare)
                   .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
                 }
               </div>

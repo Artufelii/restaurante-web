@@ -78,6 +78,14 @@ const Header = () => {
                 </li>
               : null
             }
+            {user.role === 'admin' 
+              ? <li>
+                  <Link href="/cortes">
+                    <a>Cortes</a>
+                  </Link>
+                </li>
+              : null
+            }
             {!user.role 
               ? <li>
                   <Link href="/login">
@@ -122,6 +130,14 @@ const Header = () => {
                 <div className={styles.modalLink}>
                   <Link href="/caja">
                     <a>Caja</a>
+                  </Link>
+                </div>
+              : null
+            }
+            {user.role === 'admin' 
+              ? <div className={styles.modalLink}>
+                  <Link href="/cortes">
+                    <a>Cortes</a>
                   </Link>
                 </div>
               : null

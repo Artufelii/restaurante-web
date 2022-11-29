@@ -18,6 +18,7 @@ const Caja = () => {
   const [cambio, setCambio] = useState(0)
   const [cash, setCash] = useState(0)
   const [card, setCard] = useState(0)
+  const [method, setMethod] = useState('')
   const [open, setOpen] = useState(false)
   const ticketRef = useRef()
 
@@ -91,10 +92,12 @@ const Caja = () => {
 
     if (name === 'cash') {
       setCash(parseInt(value))
+      setMethod('cash')
     }
 
     if (name === 'card') {
       setCard(parseInt(value))
+      setMethod('card')
     }
     setTicket({
       ...ticket,
@@ -108,8 +111,8 @@ const Caja = () => {
       ...ticket,
       amount: total,
       status: 'paid',
-      card: ticket.card === 0 && ticket.method === 'card' ? total : ticket.card, 
-      cash: ticket.cash === 0 && ticket.method === 'cash' ? total : ticket.cash, 
+      card: ticket.card === 0 && ticket.method === 'card' ? total : method === 'card' ? ticket.card - cambio : ticket.card, 
+      cash: ticket.cash === 0 && ticket.method === 'cash' ? total : method === 'cash' ? ticket.cash - cambio : ticket.cash, 
     }
     socket.emit('update-payment', update)
     setTicket({
