@@ -11,7 +11,7 @@ export default async function handler(req, res) {
       if (user.length > 0) {
         res
           .status(404)
-          .send({msg: 'Usuario ya registrado'})
+          .json({msg: 'Usuario ya registrado'})
         return
       }
 
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
       
       res
         .status(201)
-        .send({msg: 'Usuario creado con exito'})
+        .json({msg: 'Usuario creado con exito'})
     break;
 
     case 'PUT':
