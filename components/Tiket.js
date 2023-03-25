@@ -13,7 +13,7 @@ const Tiket = forwardRef((props, ref) => {
       <div>
         <p style={{ textAlign: 'right' }}>{new Date().toLocaleDateString()}</p>
         <p>Av. del parque #35</p>
-        <p>Ticket: {ticket._id}</p>
+        <p>Ticket: {ticket._id.substring(18, 24)}</p>
       </div>
       <table>
         <thead>
@@ -34,7 +34,7 @@ const Tiket = forwardRef((props, ref) => {
         </tbody>
       </table>
       <div className={styles.info}>
-        <h2>TOTAL: ${total.toFixed(2)}</h2>
+        <p>TOTAL: ${total.toFixed(2)}</p>
         <p>Cambio: ${cambio.toFixed(2)}</p>
       </div>
       <div>¡Gracias por tu preferencia!</div>

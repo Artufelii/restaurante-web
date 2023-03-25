@@ -33,7 +33,7 @@ const Login = () => {
       return
     }
 
-    sessionStorage.setItem('token', token)
+    localStorage.setItem('token', token)
     setLoading(false)
     router.push('/')
   }

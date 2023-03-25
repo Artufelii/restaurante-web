@@ -14,7 +14,7 @@ const Mesas = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const token = sessionStorage.getItem('token')
+    const token = localStorage.getItem('token')
     if (!token) {
       router.push('/login')
       return

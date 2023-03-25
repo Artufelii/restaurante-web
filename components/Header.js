@@ -20,7 +20,7 @@ const Header = () => {
   }
   const logout = () => {
     setUser({})
-    sessionStorage.removeItem('token')
+    localStorage.removeItem('token')
   }
 
   useEffect(() => {
