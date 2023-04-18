@@ -9,6 +9,7 @@ import { compare } from '../helpers'
 import styles from '../styles/Servicio.module.css'
 import useWindowSize from '../hooks/useWindowSize';
 import {SocketContext} from '../context/SocketContext';
+import types from '../helpers/types';
 
 export default function Home() {
   const { socket, mesaToUpdate } = useContext(SocketContext)
@@ -88,108 +89,20 @@ export default function Home() {
                 indicatorColor="secondary"                
                 onChange={handleChange}
               >
-                <Tab label="Entradas" value="1" />
-                <Tab label="Pastas" value="2" />
-                <Tab label="Ensaladas" value="3" />
-                <Tab label="Tacos y Gringas" value="4" />
-                <Tab label="Hamburguesas y Hot Dogs" value="5" />
-                <Tab label="Bagettes" value="6" />
-                <Tab label="Snacks" value="7" />
-                <Tab label="Platillos" value="8" />
-                <Tab label="Cortes" value="9" />
-                <Tab label="Bebidas" value="10" />
+                {types.map((type, i) => <Tab key={i} label={type} value={i + 1} />)}
               </TabList>
             </Box>
-            <TabPanel value="1">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'entrada')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="2">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'pastas')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="3">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'ensaladas')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="4">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'tacos y gringas')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="5">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'hamburgesas hot dogs')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="6">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'baguetts')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="7">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'snacks')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="8">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'platillos')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="9">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'cortes')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
-            <TabPanel value="10">
-              <div className={styles.menu}>
-                {meals
-                  .filter(x => x.meal_type === 'bebidas')
-                  .sort(compare)
-                  .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
-                }
-              </div>
-            </TabPanel>
+            {types.map((type, i) => 
+              <TabPanel key={i} value={i + 1}>
+                <div className={styles.menu}>
+                  {meals
+                    .filter(x => x.meal_type === type)
+                    .sort(compare)
+                    .map(x => <Card meal={x} agregarNota={agregarNota} key={x._id} />)
+                  }
+                </div>
+              </TabPanel>
+            )}
           </TabContext>
         </Box>
         <div className={styles.nota}>

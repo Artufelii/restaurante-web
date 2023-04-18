@@ -1,0 +1,33 @@
+const types = [
+  'entradas',
+  'pastas',
+  'ensaladas',
+  'tacos y gringas',
+  'ensaladas',
+  'platillos',
+  'snacks',
+  'hamburguesas',
+  'emparedados',
+  'cortes',
+  'bebidas sin alcohol',
+  'frappes sencillos',
+  'frappes especiales',
+  'malteadas',
+  'waffles',
+  'fresas',
+  'otros',
+  'crepas dulces',
+  'crepas saladas',
+  'bebidas con alcohol',
+  'cocteleria especial',
+  'cocteleria por litro',
+  'ron',
+  'vodka',
+  'brandy',
+  'tequila',
+  'ginebra',
+  'whisky',
+  'licores'
+]
+
+export default types

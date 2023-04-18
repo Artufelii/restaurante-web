@@ -11,6 +11,7 @@ import CustomModal from './CustomModal'
 import {verifyToken} from '../helpers'
 
 const Header = () => {
+  const router = useRouter()
   const size = useWindowSize()
   const [show, setShow] = useState(false);
   const [user, setUser] = useState({});
@@ -18,17 +19,26 @@ const Header = () => {
   const handleClose = () => {
     setShow(!show)
   }
+
   const logout = () => {
     setUser({})
     localStorage.removeItem('token')
+    router.push('/')
   }
 
   useEffect(() => {
     const token = localStorage.getItem('token')
-    if (token) {
-      const decoded = verifyToken(token)
-      setUser(decoded)
+    if (!token) {
+      router.push('/login')
     }
+
+    const decoded = verifyToken(token)
+
+    if (!decoded) {
+      router.push('/login')
+    }
+
+    setUser(decoded)
   }, [])
 
   return(
