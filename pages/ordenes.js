@@ -20,6 +20,10 @@ const Ordenes = () => {
 
     const decoded = verifyToken(token)
 
+    if (!decoded) {
+      router.push('/')
+    }
+
     if (decoded.role !== 'admin' && decoded.role !== 'servicio' && decoded.role !== 'cocina') {
       router.push('/')
     }

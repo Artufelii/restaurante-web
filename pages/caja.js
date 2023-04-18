@@ -30,6 +30,9 @@ const Caja = () => {
     }
 
     const decoded = verifyToken(token)
+    if (!decoded) {
+      router.push('/')
+    }
 
     if (decoded.role !== 'admin' && decoded.role !== 'caja') {
       router.push('/')

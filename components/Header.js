@@ -29,13 +29,13 @@ const Header = () => {
   useEffect(() => {
     const token = localStorage.getItem('token')
     if (!token) {
-      router.push('/login')
+      router.push('/')
     }
 
     const decoded = verifyToken(token)
 
     if (!decoded) {
-      router.push('/login')
+      router.push('/')
     }
 
     setUser(decoded)
