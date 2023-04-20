@@ -21,7 +21,9 @@ const Ordenes = () => {
     const decoded = verifyToken(token)
 
     if (!decoded) {
+      localStorage.clear()
       router.push('/')
+      return
     }
 
     if (decoded.role !== 'admin' && decoded.role !== 'servicio' && decoded.role !== 'cocina') {

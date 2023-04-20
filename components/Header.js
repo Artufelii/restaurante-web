@@ -35,6 +35,7 @@ const Header = () => {
     const decoded = verifyToken(token)
 
     if (!decoded) {
+      localStorage.clear()
       router.push('/')
     }
 
