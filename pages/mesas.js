@@ -34,25 +34,21 @@ const Mesas = () => {
   }, [])
 
   useEffect(() => {
+    if (!socket) return
+    const onLoading = orders => setMesas(orders)
+    const refetch = () => socket.emit('fetch-orders')
+
+    socket.on('loading-orders', onLoading)
+    socket.on('order-created', refetch)
+    socket.on('order-deleted', refetch)
     socket.emit('fetch-orders')
-  }, [])
 
-  useEffect(() => {
-      socket.on('loading-orders', orders => {
-        setMesas(orders)
-      })
-  }, [socket])
-
-  useEffect(() => {
-    socket.on('order-created', (savedOrder) => {
-      socket.emit('fetch-orders')
-    })
-  }, [socket])
-
-  useEffect(() => {
-    socket.on('order-deleted', (deletedOrder) => {
-      socket.emit('fetch-orders')
-    })
+    // Sin el cleanup, los listeners se acumulan en cada navegación
+    return () => {
+      socket.off('loading-orders', onLoading)
+      socket.off('order-created', refetch)
+      socket.off('order-deleted', refetch)
+    }
   }, [socket])
   
   const handleClose = (mesa=null) => {
@@ -63,16 +59,15 @@ const Mesas = () => {
   } 
 
   const editarOrden = (mesa) => {
-    setMesaToUpdate({})
     setMesaToUpdate(mesa)
     router.push('/')
-    console.log(mesa)
   }
   
   const cerrarOrden = (mesa) => {
     setOpen(false)
-    socket.emit('delete-order', mesa)
-    socket.emit('create-payment', mesa)
+    // Un solo evento en el servidor: borra la orden y crea el pago pendiente
+    // de forma consistente (antes eran dos eventos independientes)
+    socket.emit('close-order', mesa)
   }
 
   return(

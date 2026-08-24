@@ -32,26 +32,22 @@ const Ordenes = () => {
   }, [])
 
   useEffect(() => {
+    if (!socket) return
+    const onLoading = orders => {
+      setOrdenes(orders.filter(order => order.completed === false))
+    }
+    const refetch = () => socket.emit('fetch-orders')
+
+    socket.on('loading-orders', onLoading)
+    socket.on('order-created', refetch)
+    socket.on('order-updated', refetch)
     socket.emit('fetch-orders')
-  }, [])
 
-  useEffect(() => {
-      socket.on('loading-orders', orders => {
-        setOrdenes(orders.filter(order => order.completed === false))
-      })
-  }, [socket])
-
-  useEffect(() => {
-    socket.on('order-created', (savedOrder) => {
-      socket.emit('fetch-orders')
-    })
-  }, [socket])
-
-  useEffect(() => {
-    socket.on('order-updated', (updatedOrder) => {
-      console.log(updatedOrder)
-      socket.emit('fetch-orders')
-    })
+    return () => {
+      socket.off('loading-orders', onLoading)
+      socket.off('order-created', refetch)
+      socket.off('order-updated', refetch)
+    }
   }, [socket])
 
   const onClick = (meal) => {

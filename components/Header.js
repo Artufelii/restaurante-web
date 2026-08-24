@@ -23,13 +23,15 @@ const Header = () => {
   const logout = () => {
     setUser({})
     localStorage.removeItem('token')
-    router.push('/')
+    // Recarga completa para que el socket cierre la sesión del lado servidor
+    window.location.replace('/')
   }
 
   useEffect(() => {
     const token = localStorage.getItem('token')
     if (!token) {
       router.push('/')
+      return
     }
 
     const decoded = verifyToken(token)
@@ -37,6 +39,7 @@ const Header = () => {
     if (!decoded) {
       localStorage.clear()
       router.push('/')
+      return
     }
 
     setUser(decoded)
@@ -50,6 +53,7 @@ const Header = () => {
             src={Logo} 
             width={size.width < 900 ? 70 : 100 } 
             height={size.width < 900 ? 70 : 100}
+            alt="El Rincon"
           />
         </div>
         <div className={styles.listContainer}>

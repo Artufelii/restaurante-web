@@ -1,9 +1,8 @@
-import { mongoConnect } from "../../../config/db";
 import Payments from "../../../models/Pagos";
+import { withAuth } from "../../../middleware/auth";
 
-export default async function handler(req, res) {
+const handler = async (req, res) => {
   const { _id, mesa, personas, obs, pedido } = req.body
-  await mongoConnect()
   switch (req.method) {
     case 'GET':
       const orders = await Payments.find() 
@@ -46,7 +45,9 @@ export default async function handler(req, res) {
       await Payments.findByIdAndDelete(_id)
       res
         .status(201)
-        .send({msg: 'Orden actualizada con exito'})
+        .send({msg: 'Pago eliminado con exito'})
   }
 }
+
+export default withAuth(handler)
 

@@ -20,6 +20,8 @@ const Caja = () => {
   const [card, setCard] = useState(0)
   const [method, setMethod] = useState('')
   const [open, setOpen] = useState(false)
+  const [payError, setPayError] = useState('')
+  const [printData, setPrintData] = useState(null)
   const ticketRef = useRef()
 
   useEffect(() => {
@@ -41,43 +43,45 @@ const Caja = () => {
       router.push('/')
     }
   }, [])
-  
+
   useEffect(() => {
+    if (!socket) return
+    const onLoading = payments => {
+      setPayments(payments.filter(payment => payment.status === 'pending'))
+    }
+    const refetch = () => socket.emit('fetch-payments')
+
+    socket.on('loading-payments', onLoading)
+    socket.on('payment-created', refetch)
+    socket.on('payment-updated', refetch)
     socket.emit('fetch-payments')
-  }, [])
 
-  useEffect(() => {
-      socket.on('loading-payments', payments => {
-        setPayments(payments.filter(payment => payment.status === 'pending'))
-      })
-  }, [socket])
-
-  useEffect(() => {
-    socket.on('payment-created', () => {
-      socket.emit('fetch-payments')
-    })
-  }, [socket])
-
-  useEffect(() => {
-    socket.on('payment-updated', () => {
-      socket.emit('fetch-payments')
-    })
+    // Sin el cleanup, los listeners se acumulan en cada navegación
+    return () => {
+      socket.off('loading-payments', onLoading)
+      socket.off('payment-created', refetch)
+      socket.off('payment-updated', refetch)
+    }
   }, [socket])
 
 
   const agregarTiket = (payment) => {
+    // No se hace spread del ticket anterior: arrastraría method/cash/card
+    // de una cuenta ya pagada a la siguiente
     setTicket({
-      ...ticket,
-      ...payment
+      _id: payment._id,
+      mesa: payment.mesa,
+      pedido: payment.pedido || [],
+      status: payment.status,
     })
     getTotal(payment)
   }
 
   const getTotal = (pay) => {
     let total = 0
-    pay.pedido.map((platillo) => {
+    ;(pay.pedido || []).forEach((platillo) => {
       const subtotal = platillo.cantidad * platillo.meal_price
-      return total += subtotal 
+      return total += subtotal
     })
     setTotal(total)
   }
@@ -85,26 +89,33 @@ const Caja = () => {
   const handleClose = () => setOpen(!open)
 
   const onBlur = () => {
-    const c = (card + cash) - total
-    setCambio(c) 
+    const c = (Number(card) || 0) + (Number(cash) || 0) - total
+    setCambio(c)
   }
 
   const onChange = ({ target: { name, value } }) => {
     if (name === 'cambio') {
-      const cambio = parseInt(value) - total
-      setCambio(cambio)
+      // Método efectivo: el input recibe el dinero entregado por el cliente
+      const recibido = Number(value) || 0
+      setCambio(recibido - total)
       return
     }
 
     if (name === 'cash') {
-      setCash(parseInt(value))
-      setMethod('cash')
+      setCash(Number(value) || 0)
+      setPayError('')
     }
 
     if (name === 'card') {
-      setCard(parseInt(value))
-      setMethod('card')
+      setCard(Number(value) || 0)
+      setPayError('')
     }
+
+    if (name === 'method') {
+      setMethod(value)
+      setPayError('')
+    }
+
     setTicket({
       ...ticket,
       [name]: value,
@@ -113,14 +124,62 @@ const Caja = () => {
 
   const onSubmit = (e) => {
     e.preventDefault()
+
+    const totalNum = Number(total) || 0
+    let paidCard = 0
+    let paidCash = 0
+    let cambioFinal = 0
+
+    if (!ticket.method && !method) {
+      setPayError('Selecciona un método de pago')
+      return
+    }
+
+    const metodo = ticket.method || method
+
+    if (metodo === 'cash') {
+      // En efectivo la caja recibe el total exacto; el cambio es lo que
+      // se devuelve al cliente y no entra al corte
+      if ((Number(cambio) || 0) < 0) {
+        setPayError('El efectivo recibido es menor que el total')
+        return
+      }
+      cambioFinal = Number(cambio) || 0
+      paidCash = totalNum
+    } else if (metodo === 'card') {
+      paidCard = totalNum
+    } else {
+      // Mixto: la tarjeta cubre su parte y el efectivo absorbe el cambio.
+      // Antes el cambio nunca se descontaba del efectivo guardado.
+      const enteredCard = Number(ticket.card) || 0
+      const enteredCash = Number(ticket.cash) || 0
+      if (enteredCard + enteredCash < totalNum) {
+        setPayError('La suma de tarjeta y efectivo no cubre el total')
+        return
+      }
+      cambioFinal = Math.max(0, enteredCard + enteredCash - totalNum)
+      paidCard = enteredCard
+      paidCash = enteredCash - cambioFinal
+      setCambio(cambioFinal)
+    }
+
     const update = {
       ...ticket,
-      amount: total,
+      amount: totalNum,
       status: 'paid',
-      card: ticket.card === 0 && ticket.method === 'card' ? total : method === 'card' ? ticket.card - cambio : ticket.card, 
-      cash: ticket.cash === 0 && ticket.method === 'cash' ? total : method === 'cash' ? ticket.cash - cambio : ticket.cash, 
+      card: paidCard,
+      cash: paidCash,
     }
     socket.emit('update-payment', update)
+
+    // Snapshot para la impresión: sobrevive al reset del estado.
+    // El efecto lo imprime cuando el DOM ya está actualizado.
+    setPrintData({
+      ticket: { ...update },
+      total: totalNum,
+      cambio: cambioFinal,
+    })
+
     setTicket({
       mesa: '',
       pedido: [],
@@ -132,13 +191,27 @@ const Caja = () => {
     })
     setTotal(0)
     setCambio(0)
-    handlePrint()
+    setCash(0)
+    setCard(0)
+    setMethod('')
+    setPayError('')
     setOpen(false)
   }
 
   const handlePrint = useReactToPrint({
-    content: () => ticketRef.current 
+    content: () => ticketRef.current,
+    onAfterPrint: () => setPrintData(null),
   })
+
+  // Se imprime tras el commit del DOM con el snapshot completo.
+  useEffect(() => {
+    if (printData) {
+      handlePrint()
+    }
+  // handlePrint se omite de las deps a propósito: su identidad cambia en
+  // cada render y re-ejecutar este efecto imprimiría duplicado.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [printData])
 
   return(
     <Layout>
@@ -167,8 +240,8 @@ const Caja = () => {
                 <tr key={platillo._id}>
                   <td>{platillo.cantidad}</td>
                   <td style={{ textAlign: 'left' }}>{platillo.meal_name}</td>
-                  <td>{ platillo.meal_price }.0</td>
-                  <td>{ platillo.meal_price * platillo.cantidad }.0</td>
+                  <td>{platillo.meal_price.toFixed(2)}</td>
+                  <td>{(platillo.meal_price * platillo.cantidad).toFixed(2)}</td>
                 </tr>
               )}
             </tbody>
@@ -186,6 +259,7 @@ const Caja = () => {
             <form style={{color: '#000'}} onSubmit={onSubmit}>
               <h2>TOTAL: $ {total.toFixed(2)}</h2>
               <p>Cambio: $ {isNaN(cambio) ? 0 : cambio.toFixed(2)}</p>
+              {payError !== '' ? <p style={{ color: '#C71D1D' }}>{payError}</p> : null}
               <div onChange={onChange} style={{ display: 'flex', justifyContent: 'space-evenly', margin: '10px 0'}}>
                 <div>
                   <input type="radio" id="cash" name="method" value="cash"/>
@@ -245,12 +319,14 @@ const Caja = () => {
                 <Button text="Pagar" onClick={() => {}} parameters={null} />
               </div>
               <div hidden>
-                <Tiket
-                  ticket={ticket}
-                  total={total}
-                  cambio={cambio}
-                  ref={ticketRef}
-                />
+                {printData && (
+                  <Tiket
+                    ticket={printData.ticket}
+                    total={printData.total}
+                    cambio={printData.cambio}
+                    ref={ticketRef}
+                  />
+                )}
               </div>
             </form>
           </CustomModal>

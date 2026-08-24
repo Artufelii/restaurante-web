@@ -3,8 +3,8 @@ const { Schema } = mongoose
 
 const userSchema = new Schema({
   name: { type: String },
-  username: { type: String },
-  password: { type: String },
+  username: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
   role: { type: String }
 })
 

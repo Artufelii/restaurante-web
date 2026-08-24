@@ -29,12 +29,12 @@ export default async function handler(req, res) {
           username: response.username, 
           role: response.role
         }, 
-        'Misuperultrasecreto',
+        process.env.JWT_SECRET,
         {expiresIn: '9h'}
       )
 
       res
-        .status(201)
+        .status(200)
         .send({token})
   }
 }

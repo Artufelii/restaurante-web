@@ -1,11 +1,15 @@
-import {createContext, useState} from "react";
-import {useSocket} from "../hooks/useSocket";
+import {createContext, useEffect, useState} from "react";
+import {initSocket} from "../hooks/useSocket";
 
 export const SocketContext = createContext()
 
 export const SocketProvider = ({ children }) => {
   const [mesaToUpdate, setMesaToUpdate] = useState({});
-  const { socket } = useSocket()
+  const [socket, setSocket] = useState(null);
+
+  useEffect(() => {
+    initSocket().then(setSocket)
+  }, []);
 
   return (
     <SocketContext.Provider value={{ socket, mesaToUpdate, setMesaToUpdate }}>

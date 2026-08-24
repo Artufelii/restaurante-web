@@ -1,10 +1,9 @@
-import { mongoConnect } from '../../../config/db'
 import Meals from '../../../models/Meals'
+import { withAuth } from '../../../middleware/auth'
 
-export default async function handler(req, res) {
+const handler = async (req, res) => {
   const { id } = req.query
 
-  await mongoConnect()
   switch (req.method) {
     case 'GET':
       const meal = await Meals.find({_id: id})
@@ -14,3 +13,5 @@ export default async function handler(req, res) {
       break;
   }
 }
+
+export default withAuth(handler)

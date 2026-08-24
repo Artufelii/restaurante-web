@@ -13,7 +13,8 @@ const Tiket = forwardRef((props, ref) => {
       <div>
         <p style={{ textAlign: 'right' }}>{new Date().toLocaleDateString()}</p>
         <p>Av. del parque #35</p>
-        <p>Ticket: {ticket._id.substring(18, 24)}</p>
+        {/* _id puede no existir si el tiket aún no tiene cuenta asignada */}
+        <p>Ticket: {ticket._id ? ticket._id.slice(-6) : '------'}</p>
       </div>
       <table>
         <thead>
@@ -28,7 +29,7 @@ const Tiket = forwardRef((props, ref) => {
             <tr key={platillo._id}>
               <td>{platillo.cantidad}</td>
               <td style={{ textAlign: 'left' }}>{platillo.meal_name}</td>
-              <td>{ platillo.meal_price * platillo.cantidad }.0</td>
+              <td>{(platillo.meal_price * platillo.cantidad).toFixed(2)}</td>
             </tr>
           )}
         </tbody>

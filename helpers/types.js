@@ -3,7 +3,6 @@ const types = [
   'pastas',
   'ensaladas',
   'tacos y gringas',
-  'ensaladas',
   'platillos',
   'snacks',
   'hamburguesas',

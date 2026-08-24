@@ -41,7 +41,7 @@ const Nota = ({ nota, setNota, eliminarPlatillo, setCantidad }) => {
         completed: false
       }
       socket.emit('update-order', update)
-      setMesaToUpdate([])
+      setMesaToUpdate({})
     } else {
       socket.emit('create-order', orden)
     }

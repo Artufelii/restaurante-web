@@ -1,5 +1,4 @@
 import {useRef, useState} from 'react'
-import {useRouter} from 'next/router'
 import Image from 'next/image'
 import { Button } from '../components'
 import styles from '../styles/Login.module.css'
@@ -7,7 +6,6 @@ import Logo from '../Logo.jpg'
 
 const Login = () => {
   const form = useRef(null)
-  const router = useRouter()
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   
@@ -15,27 +13,36 @@ const Login = () => {
   const onSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
-    const data = new FormData(form.current)
-    const body = JSON.stringify(Object.fromEntries(data))
-    const response = await fetch('/api/auth/login', {
-      method: 'POST',
-      body,
-      headers: {
-        'Content-Type': 'application/json'
+    setError('')
+
+    try {
+      const data = new FormData(form.current)
+      const body = JSON.stringify(Object.fromEntries(data))
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        body,
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      })
+
+      if (!response.ok) {
+        const { msg } = await response.json()
+        setError(msg || 'Error al iniciar sesión')
+        setLoading(false)
+        return
       }
-    })
 
-    const { token, msg } = await response.json()
+      const { token } = await response.json()
 
-    if (!token) {
-      setError(msg)
+      localStorage.setItem('token', token)
       setLoading(false)
-      return
+      // Recarga completa: el socket de la app se reconecta ya con el token
+      window.location.replace('/')
+    } catch (err) {
+      setError('No se pudo conectar con el servidor')
+      setLoading(false)
     }
-
-    localStorage.setItem('token', token)
-    setLoading(false)
-    router.push('/')
   }
 
   return( 

@@ -1,9 +1,8 @@
-import { mongoConnect } from "../../../config/db";
 import Orders from "../../../models/Orders";
+import { withAuth } from "../../../middleware/auth";
 
-export default async function handler(req, res) {
+const handler = async (req, res) => {
   const { _id, mesa, personas, obs, pedido } = req.body
-  await mongoConnect()
   switch (req.method) {
     case 'GET':
       const orders = await Orders.find() 
@@ -49,4 +48,6 @@ export default async function handler(req, res) {
         .send({msg: 'Orden actualizada con exito'})
   }
 }
+
+export default withAuth(handler)
 

@@ -65,10 +65,16 @@ export default function Home() {
   }
 
   useEffect(() => {
-    socket.on('loading-meals', (menu) => {
+    if (!socket) return
+    const onMeals = (menu) => {
       setMeals(menu)
-    })
-  }, []);
+    }
+    socket.on('loading-meals', onMeals)
+
+    return () => {
+      socket.off('loading-meals', onMeals)
+    }
+  }, [socket]);
 
   useEffect(() => {
     if (mesaToUpdate.pedido) {
@@ -89,11 +95,11 @@ export default function Home() {
                 indicatorColor="secondary"                
                 onChange={handleChange}
               >
-                {types.map((type, i) => <Tab key={i} label={type} value={i + 1} />)}
+                {types.map((type, i) => <Tab key={i} label={type} value={(i + 1).toString()} />)}
               </TabList>
             </Box>
             {types.map((type, i) => 
-              <TabPanel key={i} value={i + 1}>
+              <TabPanel key={i} value={(i + 1).toString()}>
                 <div className={styles.menu}>
                   {meals
                     .filter(x => x.meal_type === type)

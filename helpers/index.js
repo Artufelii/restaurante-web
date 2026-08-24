@@ -1,17 +1,28 @@
 import jwt from 'jsonwebtoken'
 
+// Verificación SOLO en el cliente (sin secreto): decodifica el payload
+// y comprueba la expiración. La validación criptográfica real se hace
+// en el servidor (middleware/auth.js).
 export const verifyToken = (token) => {
-  let decoded
   try {
-    decoded = jwt.verify(token, 'Misuperultrasecreto')
+    const decoded = jwt.decode(token)
+    if (!decoded) {
+      return false
+    }
+    if (decoded.exp && decoded.exp * 1000 < Date.now()) {
+      return false
+    }
+    return decoded
   } catch (e) {
-    decoded = false
+    return false
   }
-  return decoded
 }
 
 export const getPayments = async () => {
   const response = await fetch('/api/payments')
+  if (!response.ok) {
+    return []
+  }
   const payments = await response.json()
 
   return payments
