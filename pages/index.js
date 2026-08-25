@@ -1,11 +1,12 @@
 import { useContext, useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import {Card, Layout, Nota, Button, CustomModal} from '../components'
-import { compare } from '../helpers'
+import { compare, verifyToken } from '../helpers'
 import styles from '../styles/Servicio.module.css'
 import useWindowSize from '../hooks/useWindowSize';
 import {SocketContext} from '../context/SocketContext';
@@ -13,6 +14,7 @@ import types from '../helpers/types';
 
 export default function Home() {
   const { socket, mesaToUpdate } = useContext(SocketContext)
+  const router = useRouter()
   const [value, setValue] = useState('1');
   const [hidden, setHidden] = useState(false);
   const [nota, setNota] = useState([]);
@@ -65,11 +67,27 @@ export default function Home() {
   }
 
   useEffect(() => {
+    const token = localStorage.getItem('token')
+    if (!token) {
+      router.push('/login')
+      return
+    }
+
+    const decoded = verifyToken(token)
+
+    if (!decoded) {
+      localStorage.clear()
+      router.push('/login')
+    }
+  }, [])
+
+  useEffect(() => {
     if (!socket) return
     const onMeals = (menu) => {
       setMeals(menu)
     }
     socket.on('loading-meals', onMeals)
+    socket.emit('fetch-meals')
 
     return () => {
       socket.off('loading-meals', onMeals)

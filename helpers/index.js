@@ -19,7 +19,10 @@ export const verifyToken = (token) => {
 }
 
 export const getPayments = async () => {
-  const response = await fetch('/api/payments')
+  const token = localStorage.getItem('token')
+  const response = await fetch('/api/payments', {
+    headers: token ? { Authorization: `Bearer ${token}` } : {}
+  })
   if (!response.ok) {
     return []
   }

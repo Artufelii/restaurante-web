@@ -30,7 +30,7 @@ const Header = () => {
   useEffect(() => {
     const token = localStorage.getItem('token')
     if (!token) {
-      router.push('/')
+      router.push('/login')
       return
     }
 
@@ -38,7 +38,7 @@ const Header = () => {
 
     if (!decoded) {
       localStorage.clear()
-      router.push('/')
+      router.push('/login')
       return
     }
 

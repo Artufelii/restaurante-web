@@ -14,6 +14,10 @@ export const initSocket = () => {
   }
 
   const token = localStorage.getItem('token')
+  if (!token) {
+    return Promise.resolve(null)
+  }
+
   // El servidor de sockets vive en el mismo origen que Next.js.
   // Se puede sobreescribir con NEXT_PUBLIC_SOCKET_HOST si cambia.
   const path = process.env.NEXT_PUBLIC_SOCKET_HOST || window.location.origin

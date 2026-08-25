@@ -42,6 +42,15 @@ const SocketHandler = async (req, res) => {
     }
     fetchMeals()
 
+    socket.on('fetch-meals', async () => {
+      try {
+        const menu = await Meals.find()
+        io.emit('loading-meals', menu)
+      } catch (e) {
+        console.error('fetch-meals:', e.message)
+      }
+    })
+
     socket.on('create-order', async (orden) => {
       try {
         const order = {

@@ -318,18 +318,18 @@ const Caja = () => {
               <div style={{ marginTop: '10px'}}>
                 <Button text="Pagar" onClick={() => {}} parameters={null} />
               </div>
-              <div hidden>
-                {printData && (
-                  <Tiket
-                    ticket={printData.ticket}
-                    total={printData.total}
-                    cambio={printData.cambio}
-                    ref={ticketRef}
-                  />
-                )}
-              </div>
             </form>
           </CustomModal>
+          <div hidden>
+            {printData && (
+              <Tiket
+                ticket={printData.ticket}
+                total={printData.total}
+                cambio={printData.cambio}
+                ref={ticketRef}
+              />
+            )}
+          </div>
         </div>
       </div>
     </Layout>
