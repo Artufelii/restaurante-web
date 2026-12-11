@@ -6,8 +6,8 @@ const Layout = ({ children }) => {
   return(
     <div className={styles.container}>
       <Head>
-        <title>EL RINCON</title>
-        <meta name="description" content="Aplicacion de restaurante" />
+        <title>El Rincón | Gestión de restaurante</title>
+        <meta name="description" content="Sistema de gestión de pedidos, mesas, caja y cortes para El Rincón." />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Header />

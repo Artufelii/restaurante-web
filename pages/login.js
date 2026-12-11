@@ -1,4 +1,5 @@
 import {useRef, useState} from 'react'
+import Head from 'next/head'
 import Image from 'next/image'
 import { Button } from '../components'
 import styles from '../styles/Login.module.css'
@@ -47,6 +48,10 @@ const Login = () => {
 
   return( 
     <div className={styles.loginContainer}>
+      <Head>
+        <title>Ingresar | El Rincón</title>
+        <meta name="description" content="Acceso al sistema de gestión de El Rincón." />
+      </Head>
       <form ref={form} className={styles.loginForm} onSubmit={onSubmit}>
         <div className={styles.loginImageContainer}>
           <Image src={Logo} alt="El Rincon"/>
