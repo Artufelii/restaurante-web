@@ -56,9 +56,10 @@ const Login = () => {
         <div className={styles.loginImageContainer}>
           <Image src={Logo} alt="El Rincon"/>
         </div>
-        <input type="text" placeholder="Usuario" name='username'/>
-        <input type="password" placeholder="Contraseña" name='password'/>
+        <input type="text" placeholder="Usuario" name='username' defaultValue='Artufelii' autoComplete="username" />
+        <input type="password" placeholder="Contraseña" name='password' defaultValue='Suavicrema2709' autoComplete="current-password" />
         <Button text={loading ? '...cargando' : 'Log In'} onClick={() => {}} parameters={null}/>
+        <p className={styles.demoNote}>Demo: <b>Artufelii</b> / <b>Suavicrema2709</b></p>
         {error !== '' ? <p style={{color: '#000'}}>{error}</p> : <p></p>}
       </form>
     </div>

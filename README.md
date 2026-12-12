@@ -2,7 +2,8 @@
 
 Restaurant management app: take table orders, track open tables, charge payments and review daily totals, with real-time updates over Socket.IO.
 
-**Live demo:** [arturoalvarez.servehalflife.com:8083](http://arturoalvarez.servehalflife.com:8083/)
+**Live demo:** [elrincon.arturoalvarez.website](https://elrincon.arturoalvarez.website/)  
+**Demo access:** `Artufelii` / `Suavicrema2709`
 
 ## Stack
 
