@@ -18,20 +18,21 @@ export const initSocket = () => {
     return Promise.resolve(null)
   }
 
-  // El servidor de sockets vive en el mismo origen que Next.js.
-  // Se puede sobreescribir con NEXT_PUBLIC_SOCKET_HOST si cambia.
-  const path = process.env.NEXT_PUBLIC_SOCKET_HOST || window.location.origin
+  // El servidor de sockets vive siempre en el mismo origen que Next.js.
+  // No se usa NEXT_PUBLIC_SOCKET_HOST: al hornearse en el build es fácil
+  // publicar por error una URL tipo http://localhost:3000.
+  const origin = window.location.origin
 
   // Bootstrap obligatorio: el Server de socket.io se adjunta al HTTP de
   // Next solo cuando esta ruta se ejecuta al menos una vez. Se espera su
   // respuesta antes de conectar: si se conecta en paralelo, el primer
   // intento queda colgado sin error y socket.io no reintenta.
-  return fetch(`${path}/api/socket`, {
+  return fetch('/api/socket', {
     headers: token ? { Authorization: `Bearer ${token}` } : {}
   })
     .catch(() => {})
     .then(() => {
-      socketInstance = io.connect(path, {
+      socketInstance = io.connect(origin, {
         transports: ['websocket'],
         auth: { token }
       })
